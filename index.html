@@ -153,15 +153,17 @@ a{color:#121212}a:hover{color:#C51415}
   .hs-stats>div>span:nth-child(2){font-size:14px!important}
   .hs-stats>div>span:nth-child(3){font-size:13px!important;line-height:1.35}
 }
+/* Hero passt ins Fenster: festes Seitenverhältnis 1,9:1, bei niedrigen Fenstern wird er schmaler statt flacher (Bild bleibt ganz sichtbar) */
+.hs-hero-wrap{--kopf:calc(min(13.855vw,96px) + 64px + clamp(16px,2.5vw,32px) + 16px);--rand:clamp(16px,3vw,40px);max-width:min(1440px,calc((100vh - var(--kopf)) * 1.9 + 2 * var(--rand)));max-width:min(1440px,calc((100svh - var(--kopf)) * 1.9 + 2 * var(--rand)))}
 /* Hero: Vorschau-Bildfolge der nächsten Auktion (Inhalte aus daten/vorschau.json) */
-.hs-hero{position:relative;overflow:hidden;background:#121212;min-height:clamp(560px,56vw,820px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(24px,3vw,40px);box-sizing:border-box;color:#FFFFFF}
+.hs-hero{position:relative;overflow:hidden;background:#121212;aspect-ratio:1.9;min-height:360px;max-height:820px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(24px,3vw,40px);box-sizing:border-box;color:#FFFFFF}
 .hs-slides{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
 .hs-slides::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.34),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42))}
-.hs-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 8s linear;-webkit-user-drag:none;user-select:none}
+.hs-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;opacity:0;transform:scale(1.03);transition:opacity .8s ease,transform 4s linear;-webkit-user-drag:none;user-select:none}
 .hs-hero-img.is-on{opacity:1;transform:none}
 .hs-hero-meta{position:relative;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .hs-hero-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
-.hs-hero-h{margin:0;font-size:clamp(44px,5.6vw,88px);line-height:.92;font-weight:700;letter-spacing:-.04em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hs-hero-h{margin:0;font-size:clamp(36px,min(4.6vw,6.2vh),76px);line-height:.92;font-weight:700;letter-spacing:-.04em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hs-hero-cap{flex:0 1 380px;display:flex;flex-direction:column;gap:16px}
 .hs-hero-t{margin:0;display:flex;flex-direction:column;gap:4px;min-height:52px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
 .hs-hero-tt{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
@@ -175,13 +177,14 @@ a{color:#121212}a:hover{color:#C51415}
 .hs-seg i{position:relative;display:block;width:100%;height:3px;background:rgba(255,255,255,.35);overflow:hidden}
 .hs-seg i::after{content:"";position:absolute;inset:0;background:#FFFFFF;transform:scaleX(0);transform-origin:left}
 .hs-seg.is-done i::after{transform:none}
-.hs-seg.is-on i::after{animation:hs-prog 6.5s linear forwards}
+.hs-seg.is-on i::after{animation:hs-prog 3.25s linear forwards}
 .hs-hero.is-paused .hs-seg.is-on i::after{animation-play-state:paused}
 .hs-hero.is-still .hs-seg.is-on i::after{animation:none;transform:none}
 @keyframes hs-prog{from{transform:scaleX(0)}to{transform:none}}
 .hs-seg:hover i{background:rgba(255,255,255,.6)}
 @media (max-width: 700px){
-  .hs-hero{min-height:0;padding:0;gap:0;justify-content:flex-start}
+  .hs-hero-wrap{max-width:none}
+  .hs-hero{aspect-ratio:auto;max-height:none;height:auto;min-height:0;padding:0;gap:0;justify-content:flex-start}
   .hs-slides{position:relative;inset:auto;aspect-ratio:4/3;order:1}
   .hs-slides::after{display:none}
   .hs-hero-img{object-position:center 30%}
@@ -255,19 +258,19 @@ a{color:#121212}a:hover{color:#C51415}
     <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">Auktionshaus Hohenstaufen in Göppingen – Auktionen für Märklin, historisches Blechspielzeug, alte Eisenbahnen &amp; Dampfmaschinen</h1>
   </header>
 
-  <section style="max-width: 1440px; margin: clamp(16px, 2.5vw, 32px) auto 0; padding: 0 clamp(16px, 3vw, 40px); box-sizing: border-box">
+  <section class="hs-hero-wrap" style="margin: clamp(16px, 2.5vw, 32px) auto 0; padding: 0 clamp(16px, 3vw, 40px); box-sizing: border-box">
     <div class="hs-hero" id="vorschau" role="region" aria-roledescription="Bildfolge" aria-label="Vorschau auf die nächste Auktion">
       <div class="hs-slides">
-        <img width="2880" height="1800" class="hs-hero-img is-on" src="bilder/hero_glossy-1440.jpg" srcset="bilder/hero_glossy-960.jpg 960w, bilder/hero_glossy-1440.jpg 1440w, bilder/hero_glossy-2000.jpg 2000w, bilder/hero_glossy.jpg 2880w" sizes="(min-width: 1440px) 1360px, calc(100vw - 32px)" fetchpriority="high" decoding="async" alt="Märklin-Raddampfer „Rheingold“ in Weiß und Rot auf glänzend blauem Studiohintergrund mit Spiegelung">
+        <img width="2000" height="1250" class="hs-hero-img is-on" src="bilder/vorschau/krokodil-1440.jpg" srcset="bilder/vorschau/krokodil-960.jpg 960w, bilder/vorschau/krokodil-1440.jpg 1440w, bilder/vorschau/krokodil-2000.jpg 2000w" sizes="(min-width: 1440px) 1360px, calc(100vw - 32px)" fetchpriority="high" decoding="async" alt="Grüne Märklin-Elektrolok „Krokodil“ auf orangefarbenem Studiohintergrund mit Spiegelung">
       </div>
       <div class="hs-hero-meta">
         <span data-h="kopf">Vorschau · Große Spielzeugauktion · Sa, 23. Januar 2027</span>
-        <span data-h="los">Los 112 · Ausruf € 12.000</span>
+        <span data-h="los">Los 245 · Ausruf € 6.500</span>
       </div>
       <div class="hs-hero-foot">
         <h2 class="hs-hero-h">Sammeln.<br>Bieten.<br>Bewahren.</h2>
         <div class="hs-hero-cap">
-          <p class="hs-hero-t" aria-live="polite"><span class="hs-hero-tt">„Rheingold“-Raddampfer</span><span class="hs-hero-td">Märklin 5065 · 45 cm</span></p>
+          <p class="hs-hero-t" aria-live="polite"><span class="hs-hero-tt">Elektrolok „Krokodil“</span><span class="hs-hero-td">Märklin · Spur 1</span></p>
           <div class="hs-hero-nav"></div>
         </div>
       </div>
