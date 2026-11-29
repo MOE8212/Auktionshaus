@@ -1,0 +1,113 @@
+# Redaktionssystem (Sveltia CMS) für die Homepage Auktionshaus Hohenstaufen
+# Aufruf: https://moe8212.github.io/Auktionshaus/verwaltung/
+# Jede Änderung wird als Commit auf main gespeichert, GitHub Pages ist nach ca. 1 Minute aktuell.
+
+backend:
+  name: github
+  repo: MOE8212/Auktionshaus
+  branch: main
+  commit_messages:
+    create: "Inhalt: {{collection}} „{{slug}}“ angelegt"
+    update: "Inhalt: {{collection}} aktualisiert"
+    delete: "Inhalt: {{collection}} „{{slug}}“ gelöscht"
+    uploadMedia: "Bild hochgeladen: {{path}}"
+    deleteMedia: "Bild gelöscht: {{path}}"
+
+site_url: https://moe8212.github.io/Auktionshaus/
+display_url: https://moe8212.github.io/Auktionshaus/
+logo:
+  src: https://moe8212.github.io/Auktionshaus/icon-192.png
+
+media_folder: bilder/uploads
+public_folder: /bilder/uploads
+
+# Hochgeladene Fotos automatisch verkleinern (max. 2000 px) und als WebP speichern
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  - name: startseite
+    label: Startseite
+    editor:
+      preview: false
+    files:
+      - name: vorschau
+        label: Vorschau nächste Auktion (großes Bild oben)
+        file: daten/vorschau.json
+        fields:
+          - { name: auktion_titel, label: Name der Auktion, widget: string, hint: "z. B. Große Spielzeugauktion" }
+          - { name: auktion_datum, label: Datum (wie angezeigt), widget: string, hint: "z. B. Sa, 23. Januar 2027" }
+          - { name: auktion_info, label: Zusatzzeile, widget: string, required: false, hint: "z. B. Vorbesichtigung ab 18. Januar · Rosenplatz 11, Göppingen" }
+          - name: objekte
+            label: Objekte in der Bildfolge
+            label_singular: Objekt
+            widget: list
+            min: 1
+            add_to_top: false
+            summary: "{{fields.titel}}"
+            hint: "Reihenfolge per Ziehen ändern. Bilder am besten im Querformat (16:10), mindestens 2000 px breit, Objekt mittig."
+            fields:
+              - { name: bild, label: Bild, widget: image }
+              - { name: titel, label: Bezeichnung, widget: string, hint: "z. B. Elektrolok „Krokodil“" }
+              - { name: details, label: Details, widget: string, required: false, hint: "z. B. Märklin · Spur 1 · um 1930" }
+              - { name: los, label: Los-Nr., widget: string, required: false }
+              - { name: preis, label: Preisangabe, widget: string, required: false, hint: "z. B. Ausruf € 6.500 oder Schätzpreis € 6.000–8.000" }
+              - { name: alt, label: Bildbeschreibung (für Blinde und Google), widget: string, required: false }
+
+      - name: ergebnisse
+        label: Bereits versteigert (Laufband)
+        file: daten/ergebnisse.json
+        fields:
+          - { name: hinweis, label: Hinweis über dem Laufband, widget: string, required: false, default: "Zuschläge inkl. Aufgeld" }
+          - name: lose
+            label: Versteigerte Objekte
+            label_singular: Objekt
+            widget: list
+            add_to_top: true
+            summary: "{{fields.titel}} – {{fields.zuschlag}}"
+            hint: "Bilder im Querformat 3:2."
+            fields:
+              - { name: bild, label: Bild, widget: image }
+              - { name: titel, label: Bezeichnung, widget: string }
+              - { name: details, label: Details, widget: string, required: false }
+              - { name: zuschlag, label: Zuschlag, widget: string, hint: "z. B. € 14.000" }
+              - { name: datum, label: Auktionsdatum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: alt, label: Bildbeschreibung, widget: string, required: false }
+
+  - name: journal
+    label: Journal
+    editor:
+      preview: false
+    files:
+      - name: beitraege
+        label: Journal-Beiträge
+        file: daten/journal.json
+        fields:
+          - name: beitraege
+            label: Beiträge
+            label_singular: Beitrag
+            widget: list
+            add_to_top: true
+            summary: "{{fields.datum}} – {{fields.titel}}"
+            hint: "Neue Beiträge erscheinen oben im Journal und als Karte auf der Startseite. Die älteren Presseberichte (2013–2019) bleiben unverändert."
+            fields:
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: datum, label: Datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: rubrik, label: Rubrik, widget: select, options: [Neuigkeit, Vorschau, Ergebnisse, Rekord, Pressemitteilung, Presse, Geschichte], default: Neuigkeit }
+              - { name: quelle, label: Quelle, widget: string, required: false, hint: "z. B. NWZ Göppingen – leer lassen bei eigenen Beiträgen" }
+              - { name: untertitel, label: Unterzeile, widget: string, required: false }
+              - { name: autor, label: Autor, widget: string, required: false }
+              - { name: kurztext, label: Kurztext (Vorspann), widget: text, hint: "2–3 Sätze, erscheint auch auf der Startseite" }
+              - { name: bild, label: Bild, widget: image, required: false }
+              - { name: bild_alt, label: Bildbeschreibung, widget: string, required: false }
+              - { name: bildunterschrift, label: Bildunterschrift / Fotonachweis, widget: string, required: false }
+              - { name: text, label: Text, widget: markdown, buttons: [bold, italic, link, heading-two, bulleted-list], editor_components: [], required: false }

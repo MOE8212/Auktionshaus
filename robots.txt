@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /verwaltung/
 
 Sitemap: https://moe8212.github.io/Auktionshaus/sitemap.xml

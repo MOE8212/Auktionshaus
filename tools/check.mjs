@@ -5,7 +5,9 @@ import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { pathToFileURL } from "node:url";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const out = resolve(process.argv[2] || join(tmpdir(), "hs-check"));
@@ -17,6 +19,12 @@ const edgePaths = [
 ];
 const browser = edgePaths.find(existsSync);
 if (!browser) { console.error("Kein Edge/Chrome gefunden"); process.exit(2); }
+
+// Kleiner lokaler Webserver, damit fetch() auf daten/*.json funktioniert (file:// blockiert das)
+const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon" };
+const server = createServer(async (req, res) => { try { const p = decodeURIComponent(new URL(req.url, "http://x").pathname); const f = join(root, p.endsWith("/") ? p + "index.html" : p); if (!f.startsWith(root)) throw 0; res.writeHead(200, { "content-type": types[extname(f)] || "application/octet-stream" }); res.end(await readFile(f)); } catch { res.writeHead(404); res.end(); } }).listen(0, "127.0.0.1");
+await new Promise((r) => server.once("listening", r));
+const base = `http://127.0.0.1:${server.address().port}/`;
 
 const port = 9333;
 const profile = join(tmpdir(), "hs-check-profile");
@@ -67,7 +75,7 @@ for (const v of views) {
   await send("Emulation.setTouchEmulationEnabled", { enabled: v.mobile });
   for (const f of pages) {
     const loaded = once("Page.loadEventFired");
-    await send("Page.navigate", { url: pathToFileURL(join(root, f)).href });
+    await send("Page.navigate", { url: base + f });
     await Promise.race([loaded, sleep(10000)]);
     const { h, issues } = await evaluate(PROBE);
     await sleep(300);
@@ -79,6 +87,6 @@ for (const v of views) {
     for (const i of issues) console.log("     " + i);
   }
 }
-ws.close(); proc.kill();
+ws.close(); proc.kill(); server.close();
 console.log(problems ? `\n${problems} Problem(e) gefunden.` : "\nKeine Probleme gefunden.");
 process.exit(problems ? 1 : 0);

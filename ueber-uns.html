@@ -69,35 +69,45 @@
 img{max-width:100%;height:auto}
 body{margin:0;background:#E8E4DC}
 a{color:#121212}a:hover{color:#C51415}
-/* Navigation: schwarze Pille, Wortmarke hell, roter Balken wie im Briefkopf */
-.hs-nav{--lh:30px;--padl:54px;--red:#C51415;--rr:calc(var(--lh) * .08);position:relative;display:flex;align-items:center;gap:28px;background:#121212;color:#F4F2EE;border-radius:999px;padding:6px 6px 6px var(--padl);font-size:14px;box-sizing:border-box;box-shadow:0 10px 30px rgba(18,18,18,.18)}
-.hs-nav-deco{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.hs-nav-deco::before{content:"";position:absolute;left:0;width:calc(var(--padl) - var(--lh) * .31);top:calc(50% - var(--lh) / 2 + var(--lh) * .5633);height:calc(var(--lh) * .4307);background:var(--red);border-radius:0 var(--rr) var(--rr) 0}
-.hs-brand{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+/* Alles rechtwinklig (Kundenwunsch) */
+*,*::before,*::after{border-radius:0!important}
+/* Kopf: Briefkopf aus bilder/briefkopf.svg (Datei unverändert). Pixelraster links und Logo + Quadrat rechts
+   werden aus der Vorlage gezeigt, nur der rote Balken dazwischen passt sich der Breite an.
+   Werte = Koordinaten der Vorlage (viewBox 470.551 × 65.197): Schnitt bei x = 300, Balken y 44.758, Höhe 12.664 */
+.bk{--h:min(13.855vw,96px);display:flex;height:var(--h);background:#ECECEC linear-gradient(#C51415,#C51415) 0 calc(var(--h) * .68650)/100% calc(var(--h) * .19424) no-repeat}
+.bk::before,.bk-r{content:"";display:block;height:100%;background:url(bilder/briefkopf.svg) left top/auto 100% no-repeat}
+.bk::before{flex:0 0 calc(var(--h) * 4.6014)}
+.bk-r{flex:0 0 calc(var(--h) * 2.6159);margin-left:auto;background-position:right top}
+/* Menüzeile: grau wie der Briefkopf, Mitbieten links. Sobald sie aus dem Bild ist, fährt sie mit Logo von oben ein */
+.navwrap{position:relative;z-index:20;background:#ECECEC;box-shadow:0 1px 0 rgba(18,18,18,.06)}
+.hs-nav{--lh:30px;position:relative;display:flex;align-items:center;gap:28px;width:100%;box-sizing:border-box;padding:10px 0 10px clamp(16px,3vw,40px);color:#121212;font-size:14px}
+.hs-brand{display:none;align-items:center;min-height:44px;margin-left:auto;text-decoration:none}
 .hs-logo{display:flex;align-items:flex-end}
 .hs-logo img{height:var(--lh);width:auto;display:block}
-.hs-sq{display:block;width:calc(var(--lh) * .39);height:calc(var(--lh) * .4307);margin-left:calc(var(--lh) * .43);background:var(--red);border-radius:var(--rr)}
+.hs-sq{display:block;width:calc(var(--lh) * .39);height:calc(var(--lh) * .4307);margin-left:calc(var(--lh) * .40);background:#C51415}
 .hs-links{display:flex;gap:22px}
-.hs-links a{color:#D9D6CF;text-decoration:none}
-.hs-links a:hover,.hs-links a[aria-current="page"]{color:#FFFFFF}
+.hs-links a{color:#3A3833;text-decoration:none}
+.hs-links a:hover,.hs-links a[aria-current="page"]{color:#C51415}
 .hs-links a[aria-current="page"]{font-weight:600}
-.hs-cta{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#C51415;color:#FFFFFF;border-radius:999px;padding:0 20px;text-decoration:none;font-weight:600;white-space:nowrap}
+.hs-cta{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#C51415;color:#FFFFFF;padding:0 20px;text-decoration:none;font-weight:600;white-space:nowrap}
 .hs-cta:hover{color:#FFFFFF;background:#A51011}
-.hs-menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:#2A2926;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;flex:0 0 auto}
-.hs-menu-btn span{display:block;width:16px;height:2px;border-radius:1px;background:#F4F2EE;transition:transform .2s}
+.hs-menu-btn{display:none;width:44px;height:44px;border:0;background:#DAD8D3;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;flex:0 0 auto}
+.hs-menu-btn span{display:block;width:16px;height:2px;background:#121212;transition:transform .2s}
 .hs-nav.is-open .hs-menu-btn span:first-child{transform:translateY(3.5px) rotate(45deg)}
 .hs-nav.is-open .hs-menu-btn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.navwrap.is-fixed .hs-nav{position:fixed;top:0;left:0;right:0;background:#ECECEC;box-shadow:0 1px 0 rgba(18,18,18,.1),0 8px 20px -6px rgba(18,18,18,.28);animation:hs-nav-in .5s cubic-bezier(.2,.8,.2,1)}
+.navwrap.is-fixed .hs-brand{display:inline-flex}
+@keyframes hs-nav-in{from{transform:translateY(-100%)}to{transform:none}}
 @media (max-width: 860px){
-  .hs-nav{--lh:26px;--padl:36px;width:100%;max-width:560px;gap:8px}
-  .hs-brand{margin-right:auto}
-  .hs-cta{padding:0 16px}
+  .hs-nav{--lh:24px;gap:8px;padding:8px 0 8px 16px}
   .hs-menu-btn{display:inline-flex}
-  .hs-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;background:#121212;border-radius:24px;padding:10px;box-shadow:0 16px 40px rgba(18,18,18,.28)}
+  .hs-links{display:none;position:absolute;top:100%;left:0;width:min(320px,calc(100vw - 32px));flex-direction:column;gap:0;background:#121212;padding:10px;box-sizing:border-box;box-shadow:0 16px 40px rgba(18,18,18,.28)}
   .hs-nav.is-open .hs-links{display:flex}
   .hs-links a{display:flex;align-items:center;min-height:52px;padding:0 16px;font-size:18px;color:#F4F2EE}
   .hs-links a+a{border-top:1px solid #2C2B28}
 }
-@media (max-width: 389px){.hs-nav{--lh:22px;--padl:28px}.hs-cta{padding:0 12px;font-size:13px}}
+@media (max-width: 389px){.hs-nav{--lh:20px}.hs-cta{padding:0 12px;font-size:13px}}
+@media (prefers-reduced-motion: reduce){.navwrap.is-fixed .hs-nav{animation:none}}
 /* Statistik mobil: 2x2 */
 @media (max-width: 700px){
   .hs-stats{grid-template-columns:1fr 1fr!important;gap:32px 16px!important;margin-top:36px!important}
@@ -168,10 +178,12 @@ a{color:#121212}a:hover{color:#C51415}
 </head>
 <body>
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
-  <div style="position: sticky; top: 0; z-index: 20; display: flex; justify-content: center; padding: 16px 16px 0">
+  <!-- Kopf: Briefkopf (verkleinert) + Menüzeile -->
+  <div class="bk"><a class="bk-r" href="index.html" aria-label="Auktionshaus Hohenstaufen – zur Startseite"></a></div>
+  <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
-      <span class="hs-nav-deco" aria-hidden="true"></span>
-      <a href="index.html" class="hs-brand"><span class="hs-logo"><img src="bilder/logo-hell.svg" alt="Auktionshaus Hohenstaufen – zur Startseite" width="137" height="30"><span class="hs-sq" aria-hidden="true"></span></span></a>
+      <a href="index.html#bieten" class="hs-cta">Mitbieten</a>
+      <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
         <a href="index.html#auktionen">Auktionen</a>
         <a href="index.html#verkaufen">Einliefern</a>
@@ -180,8 +192,7 @@ a{color:#121212}a:hover{color:#C51415}
         <a href="ueber-uns.html" aria-current="page">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
-      <a href="index.html#bieten" class="hs-cta">Mitbieten</a>
-      <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
+      <a href="index.html" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-farbe.svg" alt="" width="137" height="30"><span class="hs-sq" aria-hidden="true"></span></span></a>
     </nav>
   </div>
 
@@ -284,12 +295,6 @@ a{color:#121212}a:hover{color:#C51415}
           <span style="color: #CFCBC2">Mo–Fr 10–17 Uhr</span>
         </div>
       </div>
-      <!-- Markenzeichen wie im Briefpapier: roter Balken + Wortmarke + rotes Quadrat -->
-      <div style="--h: clamp(40px, 6vw, 88px); display: flex; align-items: flex-end; gap: clamp(10px, 1.6vw, 22px)">
-        <span aria-hidden="true" style="flex: 1 1 auto; height: calc(var(--h) * 0.431); background: #C51415; border-radius: calc(var(--h) * 0.08)"></span>
-        <img width="134" height="29" src="bilder/logo-hell.svg" alt="Auktionshaus Hohenstaufen" style="flex: 0 0 auto; height: var(--h); width: auto; display: block">
-        <span aria-hidden="true" style="flex: 0 0 auto; width: calc(var(--h) * 0.39); height: calc(var(--h) * 0.431); background: #C51415; border-radius: calc(var(--h) * 0.08)"></span>
-      </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; color: #ABA79E; border-top: 1px solid #2C2B28; padding-top: 24px">
         <span>© 2026 Auktionshaus Hohenstaufen</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
@@ -308,6 +313,11 @@ b.addEventListener('click',function(){set(!n.classList.contains('is-open'))});
 n.querySelectorAll('.hs-links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});})();
+/* Menüzeile: sobald sie aus dem Bild gescrollt ist, fährt sie komplett (mit Logo) von oben ein */
+(function(){var w=document.querySelector('.navwrap'),n=w&&w.querySelector('.hs-nav');if(!n)return;var f=false;
+function set(v){if(v===f)return;if(!v)w.style.minHeight=n.offsetHeight+'px';f=v;w.classList.toggle('is-fixed',v)}
+function upd(){if(!f)w.style.minHeight=n.offsetHeight+'px';var r=w.getBoundingClientRect();if(!f&&r.bottom<=0)set(true);else if(f&&r.top>=0)set(false)}
+var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();})();
 </script>
 </body>
 </html>
