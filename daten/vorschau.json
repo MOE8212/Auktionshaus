@@ -4,20 +4,20 @@
   "auktion_info": "Vorbesichtigung ab 18. Januar · Rosenplatz 11, Göppingen",
   "objekte": [
     {
-      "bild": "bilder/hero_glossy-2000.jpg",
-      "titel": "„Rheingold“-Raddampfer",
-      "details": "Märklin 5065 · 45 cm",
-      "los": "112",
-      "preis": "Ausruf € 12.000",
-      "alt": "Märklin-Raddampfer „Rheingold“ in Weiß und Rot auf glänzend blauem Studiohintergrund mit Spiegelung"
-    },
-    {
       "bild": "bilder/vorschau/krokodil-2000.jpg",
       "titel": "Elektrolok „Krokodil“",
       "details": "Märklin · Spur 1",
       "los": "245",
       "preis": "Ausruf € 6.500",
       "alt": "Grüne Märklin-Elektrolok „Krokodil“ auf orangefarbenem Studiohintergrund mit Spiegelung"
+    },
+    {
+      "bild": "bilder/hero_glossy-2000.jpg",
+      "titel": "„Rheingold“-Raddampfer",
+      "details": "Märklin 5065 · 45 cm",
+      "los": "112",
+      "preis": "Ausruf € 12.000",
+      "alt": "Märklin-Raddampfer „Rheingold“ in Weiß und Rot auf glänzend blauem Studiohintergrund mit Spiegelung"
     },
     {
       "bild": "bilder/vorschau/emily-2000.jpg",
