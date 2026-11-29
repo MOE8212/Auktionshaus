@@ -38,7 +38,7 @@ Festgelegt:
 
 Mobil (≤ 700 px): Statistik als 2×2-Raster mit kleineren Zahlen; Desktop unverändert.
 
-Seitenreihenfolge: Briefkopf → Menüzeile → Einleitungszeile → Hero = Vorschau-Bildfolge der nächsten Auktion (wechselt alle 6,5 s, Pfeile, Fortschrittsbalken, Wischen; pausiert bei Hover/Fokus) → Leiste Nächste Auktion → Statement + Marken-Laufband → Statistik → „Bereits versteigert“ (Bild-Laufband mit Zuschlag und Datum, läuft links→rechts, ziehbar inkl. Schwung, Hover vergrößert und pausiert) → „Jetzt im Auktionssaal“ → Kaufen/Verkaufen-Kacheln → Journal (Hauptbeitrag + 3 Karten, neue Beiträge aus `journal.json` vorne) → Footer.
+Seitenreihenfolge: Briefkopf → Menüzeile → Hero = Vorschau-Bildfolge der nächsten Auktion (wechselt alle 6,5 s, Pfeile, Fortschrittsbalken, Wischen; pausiert bei Hover/Fokus) → Leiste Nächste Auktion → Statement + Marken-Laufband → Statistik → „Bereits versteigert“ (Bild-Laufband mit Zuschlag und Datum, läuft links→rechts, ziehbar inkl. Schwung, Hover vergrößert und pausiert) → „Jetzt im Auktionssaal“ → Kaufen/Verkaufen-Kacheln → Journal (Hauptbeitrag + 3 Karten, neue Beiträge aus `journal.json` vorne) → Footer.
 
 ## Inhalte: echt vs. erfunden
 
