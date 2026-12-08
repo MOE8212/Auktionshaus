@@ -27,7 +27,7 @@ const browser = edgePaths.find(existsSync);
 if (!browser) { console.error("Kein Edge/Chrome gefunden"); process.exit(2); }
 
 // Kleiner lokaler Webserver, damit fetch() auf daten/*.json funktioniert (file:// blockiert das)
-const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon" };
+const types = { ".yml": "text/yaml", ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon" };
 const server = createServer(async (req, res) => { try { const p = decodeURIComponent(new URL(req.url, "http://x").pathname); const f = join(root, p.endsWith("/") ? p + "index.html" : p); if (!f.startsWith(root)) throw 0; res.writeHead(200, { "content-type": types[extname(f)] || "application/octet-stream" }); res.end(await readFile(f)); } catch { res.writeHead(404); res.end(); } }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const base = `http://127.0.0.1:${server.address().port}/`;
@@ -45,8 +45,17 @@ for (let i = 0; i < 50 && !wsUrl; i++) {
 const ws = new WebSocket(wsUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
 let id = 0; const pending = new Map(); const waiters = [];
+// Optional: Sveltia CMS aus lokalem Ordner statt von unpkg laden (z. B. Cloud-Sitzung ohne Zugriff auf unpkg):
+// HS_SVELTIA=<pfad zu node_modules/@sveltia/cms/dist>
+const sveltiaDir = process.env.HS_SVELTIA;
 ws.addEventListener("message", (e) => {
   const m = JSON.parse(e.data);
+  if (m.method === "Fetch.requestPaused") {
+    const u = new URL(m.params.request.url), f = join(sveltiaDir, u.pathname.replace(/^\/@sveltia\/cms@[^/]+\/dist\//, ""));
+    if (existsSync(f)) readFile(f).then((d) => ws.send(JSON.stringify({ id: ++id, method: "Fetch.fulfillRequest", params: { requestId: m.params.requestId, responseCode: 200, responseHeaders: [{ name: "Content-Type", value: "text/javascript" }], body: d.toString("base64") } })));
+    else ws.send(JSON.stringify({ id: ++id, method: "Fetch.failRequest", params: { requestId: m.params.requestId, errorReason: "Failed" } }));
+    return;
+  }
   if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
   if (m.method) for (const w of [...waiters]) if (w.method === m.method) { waiters.splice(waiters.indexOf(w), 1); w.res(m.params); }
 });
@@ -92,6 +101,25 @@ for (const v of views) {
     console.log(`${issues.length ? "✗" : "✓"} ${v.name.padEnd(7)} ${f.padEnd(32)} ${h} px  → ${file}`);
     for (const i of issues) console.log("     " + i);
   }
+}
+// Redaktionssystem (/verwaltung/): lädt Sveltia CMS, liest config.yml und zeigt die Anmeldung?
+{
+  if (sveltiaDir) await send("Fetch.enable", { patterns: [{ urlPattern: "https://unpkg.com/*" }] });
+  const loaded = once("Page.loadEventFired");
+  await send("Page.navigate", { url: base + "verwaltung/" });
+  await Promise.race([loaded, sleep(10000)]);
+  const r = await evaluate(`(async () => {
+    for (let i = 0; i < 40; i++) {
+      const t = document.body.innerText;
+      if (/Sign In|Local Repository/.test(t)) return { ok: true, t };
+      if (/error|fehler/i.test(t) && /config/i.test(t)) return { ok: false, t };
+      await new Promise(r => setTimeout(r, 500));
+    }
+    return { ok: null, t: document.body.innerText };
+  })()`);
+  if (r.ok) console.log("✓ cms     verwaltung/                       Sveltia geladen, config.yml gültig, Anmeldung sichtbar");
+  else if (r.ok === null) console.log("⚠ cms     verwaltung/                       übersprungen: Sveltia nicht geladen (unpkg erreichbar? sonst HS_SVELTIA setzen)");
+  else { problems++; console.log("✗ cms     verwaltung/                       Fehler in der CMS-Konfiguration:\n     " + r.t.slice(0, 300).replace(/\n/g, " ")); }
 }
 ws.close(); proc.kill(); server.close();
 console.log(problems ? `\n${problems} Problem(e) gefunden.` : "\nKeine Probleme gefunden.");
