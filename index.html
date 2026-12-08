@@ -115,17 +115,17 @@ a{color:#121212}a:hover{color:#C51415}
 .bk::before,.bk-r{content:"";display:block;height:100%;background:url(bilder/briefkopf.svg) left top/auto 100% no-repeat}
 .bk::before{flex:0 0 calc(var(--h) * 4.6014)}
 .bk-r{flex:0 0 calc(var(--h) * 2.6159);margin-left:auto;background-position:right top}
-/* Menüzeile: grau wie der Briefkopf, Mitbieten links. Sobald sie aus dem Bild ist, fährt sie mit Logo von oben ein */
+/* Menüzeile: grau wie der Briefkopf, aktive Seite rot hinterlegt. Sobald sie aus dem Bild ist, fährt sie mit Logo von oben ein */
 .navwrap{position:relative;z-index:20;background:#ECECEC;box-shadow:0 1px 0 rgba(18,18,18,.06)}
 .hs-nav{--lh:30px;position:relative;display:flex;align-items:center;gap:28px;width:100%;box-sizing:border-box;padding:10px 0 10px clamp(16px,3vw,40px);color:#121212;font-size:14px}
 .hs-brand{display:none;align-items:center;min-height:44px;margin-left:auto;text-decoration:none}
 .hs-logo{display:flex;align-items:flex-end}
 .hs-logo img{height:var(--lh);width:auto;display:block}
 .hs-sq{display:block;width:calc(var(--lh) * .39);height:calc(var(--lh) * .4307);margin-left:calc(var(--lh) * .40);background:#C51415}
-.hs-links{display:flex;gap:22px}
-.hs-links a{color:#3A3833;text-decoration:none}
-.hs-links a:hover,.hs-links a[aria-current="page"]{color:#C51415}
-.hs-links a[aria-current="page"]{font-weight:600}
+.hs-links{display:flex;gap:2px}
+.hs-links a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#3A3833;text-decoration:none;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.hs-links a:hover{color:#C51415}
+.hs-links a[aria-current="page"]{background:#C51415;color:#FFFFFF;font-weight:600}
 .hs-cta{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#C51415;color:#FFFFFF;padding:0 20px;text-decoration:none;font-weight:600;white-space:nowrap}
 .hs-cta:hover{color:#FFFFFF;background:#A51011}
 .hs-menu-btn{display:none;width:44px;height:44px;border:0;background:#DAD8D3;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;flex:0 0 auto}
@@ -135,24 +135,18 @@ a{color:#121212}a:hover{color:#C51415}
 .navwrap.is-fixed .hs-nav{position:fixed;top:0;left:0;right:0;background:#ECECEC;box-shadow:0 1px 0 rgba(18,18,18,.1),0 8px 20px -6px rgba(18,18,18,.28);animation:hs-nav-in .5s cubic-bezier(.2,.8,.2,1)}
 .navwrap.is-fixed .hs-brand{display:inline-flex}
 @keyframes hs-nav-in{from{transform:translateY(-100%)}to{transform:none}}
-@media (max-width: 860px){
+@media (max-width: 940px){
   .hs-nav{--lh:24px;gap:8px;padding:8px 0 8px 16px}
   .hs-menu-btn{display:inline-flex}
   .hs-links{display:none;position:absolute;top:100%;left:0;width:min(320px,calc(100vw - 32px));flex-direction:column;gap:0;background:#121212;padding:10px;box-sizing:border-box;box-shadow:0 16px 40px rgba(18,18,18,.28)}
   .hs-nav.is-open .hs-links{display:flex}
   .hs-links a{display:flex;align-items:center;min-height:52px;padding:0 16px;font-size:18px;color:#F4F2EE}
-  .hs-links a+a{border-top:1px solid #2C2B28}
+  .hs-links a:hover{color:#FFFFFF;background:#2C2B28}
+  .hs-links a[aria-current="page"]{background:#C51415}
+  .hs-links a+a{box-shadow:0 -1px 0 #2C2B28}
 }
 @media (max-width: 389px){.hs-nav{--lh:20px}.hs-cta{padding:0 12px;font-size:13px}}
 @media (prefers-reduced-motion: reduce){.navwrap.is-fixed .hs-nav{animation:none}}
-/* Statistik mobil: 2x2 */
-@media (max-width: 700px){
-  .hs-stats{grid-template-columns:1fr 1fr!important;gap:32px 16px!important;margin-top:36px!important}
-  .hs-stats>div{padding-top:14px!important;gap:6px!important}
-  .hs-stats>div>span:nth-child(1){font-size:min(40px,19cqi)!important;letter-spacing:-.04em!important}
-  .hs-stats>div>span:nth-child(2){font-size:14px!important}
-  .hs-stats>div>span:nth-child(3){font-size:13px!important;line-height:1.35}
-}
 /* Hero passt ins Fenster: festes Seitenverhältnis 1,9:1, bei niedrigen Fenstern wird er schmaler statt flacher (Bild bleibt ganz sichtbar) */
 .hs-hero-wrap{--kopf:calc(min(13.855vw,96px) + 64px + clamp(16px,2.5vw,32px) + 16px);--rand:clamp(16px,3vw,40px);max-width:min(1440px,calc((100vh - var(--kopf)) * 1.9 + 2 * var(--rand)));max-width:min(1440px,calc((100svh - var(--kopf)) * 1.9 + 2 * var(--rand)))}
 /* Hero: Vorschau-Bildfolge der nächsten Auktion (Inhalte aus daten/vorschau.json) */
@@ -194,8 +188,6 @@ a{color:#121212}a:hover{color:#C51415}
   .hs-hero-cap{order:4;flex:none;padding:14px 22px 16px}
 }
 @media (prefers-reduced-motion: reduce){.hs-hero-img{transition:opacity .3s;transform:none}}
-@keyframes hs-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.hs-track{animation:hs-marquee 45s linear infinite}
 @keyframes hs-marquee-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .hs-lots{display:flex;width:max-content;animation:hs-marquee-rev 90s linear infinite}
 .hs-lots-set{display:flex}
@@ -216,36 +208,111 @@ a{color:#121212}a:hover{color:#C51415}
 .hs-lot-p span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5E5A52;white-space:nowrap}
 @media (max-width: 700px){.hs-sold-meta{align-items:flex-start!important;text-align:left!important}}
 .hs-lot:hover{transform:scale(1.08);z-index:2;box-shadow:0 20px 44px rgba(18,18,18,.16)}
-/* Neue Journal-Beiträge (aus daten/journal.json) als Karten */
-.hs-jk{display:flex;flex-direction:column;gap:14px}
-.hs-jk-img{display:block;overflow:hidden}
-.hs-jk-img img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
-.hs-jk-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#C51415}
-.hs-jk h4{margin:0;font-weight:600;font-size:28px;line-height:1.12;letter-spacing:-.02em}
-.hs-jk h4 a{text-decoration:none}
-.hs-jk p{margin:0;font-size:18px;line-height:1.45;color:#4A463F}
-.hs-jk-q{font-size:13px;color:#5E5A52}
-.hs-jk-more{font-size:14px;font-weight:600;text-decoration:none}
-@media (prefers-reduced-motion: reduce){.hs-track,.hs-lots{animation:none}.hs-lots-wrap:not(.is-js){overflow-x:auto}.hs-lot{transition:none}}
+@media (prefers-reduced-motion: reduce){.hs-lots{animation:none}.hs-lots-wrap:not(.is-js){overflow-x:auto}.hs-lot{transition:none}}
+.au-date span:first-child{font-size:.4em;line-height:1.2;letter-spacing:-.015em;font-weight:600;color:#5E5A52;margin-bottom:8px}
+/* Abschnitts-Überschriften */
+.s-wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px);box-sizing:border-box}
+.s-kick{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#C51415}
+.s-kick i{width:8px;height:8px;background:#C51415;display:inline-block}
+.s-h2{margin:0;font-size:clamp(40px,4.6vw,64px);line-height:1;font-weight:600;letter-spacing:-.035em}
+.s-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5E5A52}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+[id]{scroll-margin-top:72px}
+/* Nächste Auktion */
+.au{margin-top:16px;background:#FFFFFF;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);padding:clamp(24px,3.4vw,56px);box-sizing:border-box}
+.au-head{display:flex;flex-direction:column;gap:18px}
+.au-date{margin:0;font-size:clamp(44px,5.4vw,84px);line-height:.94;font-weight:700;letter-spacing:-.045em}
+.au-date span{display:block}
+.au-sub{margin:0;font-size:17px;line-height:1.5;color:#4A463F}
+.au-sub strong{color:#121212;font-weight:600}
+.au-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.au-chips span{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid #CFCAC1;font-size:13px;font-weight:600;letter-spacing:.02em}
+.au-list{list-style:none;margin:0;padding:0;border-top:1px solid #121212}
+.au-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:24px 0;border-bottom:1px solid #E2DED6}
+.au-n{font-size:13px;font-weight:600;letter-spacing:.1em;color:#C51415;align-self:start;padding-top:5px}
+.au-list h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.au-list p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#4A463F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 22px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-dark{background:#121212;color:#FFFFFF}.btn-dark:hover{background:#C51415;color:#FFFFFF}
+.btn-line{border-color:#CFCAC1;color:#121212}.btn-line:hover{border-color:#C51415;color:#C51415}
+@media (max-width: 900px){
+  .au{grid-template-columns:1fr}
+}
+@media (max-width: 560px){
+  .au-list li{grid-template-columns:32px minmax(0,1fr)}
+  .au-list .btn{grid-column:2;justify-self:start;margin-top:12px}
+}
+/* Vorschau: Raster ohne Text, gleicher Fokus-Effekt wie im Laufband */
+.vg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:8px}
+.vg-i{display:block;padding:0;border:0;background:#FFFFFF;cursor:zoom-in;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease;position:relative}
+.vg-i img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.vg-i:hover,.vg-i:focus-visible{transform:scale(1.08);z-index:2;box-shadow:0 20px 44px rgba(18,18,18,.16)}
+.vg-i:focus-visible{outline:2px solid #C51415;outline-offset:2px}
+@media (max-width: 1100px){.vg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width: 700px){.vg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.vg-i:hover{transform:scale(1.04)}}
+.hs-lot-z{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.hs-lots-wrap.is-js .hs-lot-z{cursor:inherit}
+/* Auktionsbeschreibung */
+.ai{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:start}
+.ai-gruss{margin:20px 0 0;font-size:clamp(30px,3.2vw,46px);line-height:1.08;font-weight:600;letter-spacing:-.03em}
+.ai-gruss span{color:#8A867D}
+.ai-facts{margin:0;border-top:1px solid #121212}
+.ai-facts div{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid #CFCAC1}
+.ai-facts dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#5E5A52;padding-top:5px}
+.ai-facts dd{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.5;letter-spacing:-.005em;color:#2B2925}
+.ai-facts strong{font-weight:600;color:#121212}
+.ai-btns{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ai-b{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:220px;padding:clamp(22px,2.4vw,34px);box-sizing:border-box;text-decoration:none;transition:background .25s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.ai-b small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.ai-b strong{display:block;font-size:clamp(26px,2.4vw,34px);line-height:1.05;font-weight:600;letter-spacing:-.025em}
+.ai-b span{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:15px;line-height:1.45}
+.ai-b b{font-size:28px;font-weight:400;line-height:1;transition:transform .25s}
+.ai-b:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(18,18,18,.16)}
+.ai-b:hover b{transform:translateX(6px)}
+.ai-b.red{background:#C51415;color:#FFFFFF}.ai-b.red:hover{background:#A51011;color:#FFFFFF}.ai-b.red small{color:#F6C9C9}
+.ai-b.dark{background:#121212;color:#F4F2EE}.ai-b.dark:hover{color:#FFFFFF}.ai-b.dark small{color:#ABA79E}
+.ai-b.light{background:#FFFFFF;color:#121212}.ai-b.light:hover{color:#121212}.ai-b.light small{color:#C51415}
+@media (max-width: 900px){
+  .ai{grid-template-columns:1fr}
+  .ai-btns{grid-template-columns:1fr}
+  .ai-b{min-height:0;gap:28px}
+}
+@media (max-width: 560px){.ai-facts div{grid-template-columns:1fr}}
+@media (max-width: 700px){.s-meta{align-items:flex-start;text-align:left}}
+/* Vergrößerung (Lightbox) */
+.lb{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:rgba(18,18,18,.94);color:#F4F2EE;font-family:'Inter Tight',system-ui,sans-serif;opacity:0;transition:opacity .3s ease}
+.lb.is-on{opacity:1}
+.lb[hidden]{display:none}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(12px,2vw,24px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#ABA79E}
+.lb-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,7vw,110px);touch-action:pan-y}
+.lb-img{display:block;width:100%;height:100%;max-width:1200px;object-fit:contain;transform-origin:center;will-change:transform;user-select:none;-webkit-user-drag:none}
+.lb-cap{min-height:64px;padding:16px clamp(16px,6vw,96px) 22px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 18px;text-align:center}
+.lb-cap .t{font-size:20px;font-weight:600;letter-spacing:-.01em;color:#FFFFFF}
+.lb-cap .d{font-size:14px;color:#CFCBC2}
+.lb-cap .p{font-size:14px;font-weight:600;color:#FFFFFF}
+.lb-x,.lb-nav{width:48px;height:48px;border:1px solid rgba(255,255,255,.3);background:rgba(18,18,18,.4);color:#FFFFFF;font:inherit;font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.lb-x:hover,.lb-nav:hover{background:#C51415;border-color:#C51415}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-nav.prev{left:clamp(8px,2vw,28px)}.lb-nav.next{right:clamp(8px,2vw,28px)}
+@media (max-width: 700px){.lb-nav{top:auto;bottom:-56px;transform:none}.lb-stage{margin-bottom:56px}.lb-cap{padding-top:8px}}
+@media (prefers-reduced-motion: reduce){.lb,.lb-img{transition:none!important}.vg-i,.ai-b{transition:none}}
 </style>
-
 </head>
 <body>
 
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
 
-  <!-- Navigation: schwebende Pille (mobil: eine Zeile + Menü) -->
   <!-- Kopf: Briefkopf (verkleinert) + Menüzeile -->
   <div class="bk"><a class="bk-r" href="#top" aria-label="Auktionshaus Hohenstaufen – zum Seitenanfang"></a></div>
   <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
-      <a href="#bieten" class="hs-cta">Mitbieten</a>
       <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
-        <a href="#auktionen">Auktionen</a>
-        <a href="#verkaufen">Einliefern</a>
-        <a href="#zahlen">Ergebnisse</a>
-        <a href="#journal">Journal</a>
+        <a href="#top" aria-current="page" data-spy="top">Start</a>
+        <a href="#auktion" data-spy="auktion">Auktion</a>
+        <a href="#vorschau-2027" data-spy="vorschau-2027">Vorschau 2027</a>
+        <a href="top-verkaeufe.html">Top Verkäufe</a>
+        <a href="einlieferung.html">Einlieferung</a>
         <a href="ueber-uns.html">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
@@ -253,18 +320,18 @@ a{color:#121212}a:hover{color:#C51415}
     </nav>
   </div>
 
-  <!-- Hero: Wortmarke (ViV) + Bildkarte (Vantra) -->
   <header id="top" style="position: relative">
-    <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">Auktionshaus Hohenstaufen in Göppingen – Auktionen für Märklin, historisches Blechspielzeug, alte Eisenbahnen &amp; Dampfmaschinen</h1>
+    <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">Auktionshaus Hohenstaufen in Göppingen – Vorschau auf die nächste Auktion: Märklin, historisches Blechspielzeug, alte Eisenbahnen &amp; Dampfmaschinen</h1>
   </header>
 
+  <!-- 1 · Highlights: Vorschau-Bildfolge (daten/vorschau.json) -->
   <section class="hs-hero-wrap" style="margin: clamp(16px, 2.5vw, 32px) auto 0; padding: 0 clamp(16px, 3vw, 40px); box-sizing: border-box">
-    <div class="hs-hero" id="vorschau" role="region" aria-roledescription="Bildfolge" aria-label="Vorschau auf die nächste Auktion">
+    <div class="hs-hero" id="vorschau" role="region" aria-roledescription="Bildfolge" aria-label="Highlights der nächsten Auktion">
       <div class="hs-slides">
         <img width="2000" height="1250" class="hs-hero-img is-on" src="bilder/vorschau/krokodil-1440.jpg" srcset="bilder/vorschau/krokodil-960.jpg 960w, bilder/vorschau/krokodil-1440.jpg 1440w, bilder/vorschau/krokodil-2000.jpg 2000w" sizes="(min-width: 1440px) 1360px, calc(100vw - 32px)" fetchpriority="high" decoding="async" alt="Grüne Märklin-Elektrolok „Krokodil“ auf orangefarbenem Studiohintergrund mit Spiegelung">
       </div>
       <div class="hs-hero-meta">
-        <span data-h="kopf">Vorschau · Große Spielzeugauktion · Sa, 23. Januar 2027</span>
+        <span data-h="kopf">Highlights 2027 · Große Spielzeugauktion · 12.–13. März 2027</span>
         <span data-h="los">Los 245 · Ausruf € 6.500</span>
       </div>
       <div class="hs-hero-foot">
@@ -276,181 +343,69 @@ a{color:#121212}a:hover{color:#C51415}
       </div>
     </div>
 
-    <!-- Nächste Auktion: eigene Leiste unter dem Bild -->
-    <div aria-label="Nächste Auktion" role="region" style="margin-top: 16px; background: #FFFFFF; border-radius: 24px; padding: clamp(22px, 2.6vw, 36px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 48px">
-      <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #C51415; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #C51415; display: inline-block"></span>Nächste Auktion</span>
-        <span style="font-size: clamp(30px, 3vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05" data-v="auktion_datum">Sa, 23. Januar 2027</span>
+    <!-- 2 · Nächste Auktion (daten/vorschau.json) -->
+    <div class="au" id="auktion" role="region" aria-labelledby="au-h">
+      <div class="au-head">
+        <span class="s-kick"><i aria-hidden="true"></i>Nächste Auktion</span>
+        <h2 class="au-date" id="au-h"><span data-v="auktion_tage">Freitag &amp; Samstag</span><span data-v="auktion_datum">12.–13. März 2027</span></h2>
+        <p class="au-sub"><strong data-v="auktion_titel">Große Spielzeugauktion</strong><br><span data-v="auktion_info">Rosenplatz 11, Göppingen</span></p>
+        <div class="au-chips" aria-label="Auktionsform"><span>Saalauktion</span><span>Online-Auktion</span></div>
       </div>
-      <p style="flex: 1 1 260px; margin: 0; font-size: 16px; line-height: 1.5; color: #4A463F"><span style="font-weight: 600; color: #121212" data-v="auktion_titel">Große Spielzeugauktion</span><br><span data-v="auktion_info">Vorbesichtigung ab 18. Januar · Rosenplatz 11, Göppingen</span></p>
-      <div style="flex: 0 1 auto; display: flex; gap: 8px; flex-wrap: wrap">
-        <a href="#auktionen" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; background: #121212; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Katalog ansehen</a>
-        <a href="#bieten" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; border: 1px solid #CFCAC1; color: #121212; text-decoration: none; font-weight: 600; font-size: 15px">Vorgebot abgeben</a>
-      </div>
+      <ul class="au-list">
+        <li>
+          <span class="au-n">01</span>
+          <div><h3>Katalog</h3><p data-v="katalog_text">Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn.</p></div>
+          <a class="btn btn-dark" href="mailto:info@auktion-hohenstaufen.de?subject=Katalogbestellung">Katalog bestellen</a>
+        </li>
+        <li>
+          <span class="au-n">02</span>
+          <div><h3>Sitzplatz im Saal</h3><p>Reservieren Sie Ihren Platz im Auktionssaal einfach per E-Mail.</p></div>
+          <a class="btn btn-line" href="mailto:info@auktion-hohenstaufen.de?subject=Sitzplatzreservierung">Sitzplatz reservieren</a>
+        </li>
+        <li>
+          <span class="au-n">03</span>
+          <div><h3>Im Saal und online</h3><p>Bieten Sie persönlich in Göppingen oder live online über Lot-Tissimo.</p></div>
+          <a class="btn btn-line" href="#bieten">So bieten Sie mit ↓</a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- Statement + Markenband (Vantra) -->
-  <section style="max-width: 1440px; margin: 0 auto; padding: clamp(96px, 11vw, 160px) clamp(16px, 3vw, 40px) clamp(96px, 10vw, 140px); box-sizing: border-box; text-align: center">
-    <p style="margin: 0 auto; max-width: 940px; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.14; font-weight: 600; letter-spacing: -0.025em">Seit 2013 bringen wir Märklin und historisches Blechspielzeug zu den Sammlern, <span style="color: #8A867D">die ihren Wert erkennen – direkt aus Göppingen, der Heimat von Märklin.</span></p>
-    <p style="margin: 72px 0 24px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #5E5A52">Marken, die bei uns unter den Hammer kommen</p>
-    <div style="overflow: hidden; max-width: 1100px; margin: 0 auto">
-      <div class="hs-track" style="display: flex; align-items: center; width: max-content"><div style="display: flex; align-items: center"><img width="447" height="100" src="bilder/marken/maerklin.svg" alt="Märklin" style="height: 30px; width: auto; display: block; margin-right: 72px"><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><img width="546" height="426" src="bilder/marken/bing.svg" alt="" style="height: 34px; width: auto; display: block">Bing</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><circle cx="20" cy="20" r="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><circle cx="20" cy="20" r="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="15" letter-spacing="-0.03em" fill="#E8E4DC">GC</text></svg>Carette</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><circle cx="20" cy="20" r="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><circle cx="20" cy="20" r="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.03em" fill="#E8E4DC">EPL</text></svg>Lehmann</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 36 42" width="29" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><path d="M2.2 2.2H33.8V20.5C33.8 30.5 26.5 36.6 18 39.8 9.5 36.6 2.2 30.5 2.2 20.5Z" fill="#121212" stroke="#121212" stroke-width="2.4" stroke-linejoin="round"/><path d="M6.4 6.4H29.6V20.3C29.6 27.8 24.4 32.6 18 35.2 11.6 32.6 6.4 27.8 6.4 20.3Z" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="18" y="19" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.03em" fill="#E8E4DC">EP</text></svg>Plank</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 58 40" width="49" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><ellipse cx="29" cy="20" rx="27.6" ry="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><ellipse cx="29" cy="20" rx="23.4" ry="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="29" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="16" letter-spacing="-0.03em" fill="#E8E4DC">JS</text></svg>Schoenner</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><path d="M22 1.8 42.2 22 22 42.2 1.8 22Z" fill="#121212" stroke="#121212" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 7.6 36.4 22 22 36.4 7.6 22Z" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="10.5" letter-spacing="-0.03em" fill="#E8E4DC">D&amp;C</text></svg>Doll</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 58 40" width="49" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><ellipse cx="29" cy="20" rx="27.6" ry="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><ellipse cx="29" cy="20" rx="23.4" ry="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="29" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.03em" fill="#E8E4DC">KBN</text></svg>Bub</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 36 42" width="29" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><path d="M2.2 2.2H33.8V20.5C33.8 30.5 26.5 36.6 18 39.8 9.5 36.6 2.2 30.5 2.2 20.5Z" fill="#121212" stroke="#121212" stroke-width="2.4" stroke-linejoin="round"/><path d="M6.4 6.4H29.6V20.3C29.6 27.8 24.4 32.6 18 35.2 11.6 32.6 6.4 27.8 6.4 20.3Z" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="18" y="19" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.03em" fill="#E8E4DC">JD</text></svg>Distler</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><circle cx="20" cy="20" r="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><circle cx="20" cy="20" r="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1" stroke-dasharray="1.6 1.6"/><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="18" letter-spacing="-0.03em" fill="#E8E4DC">K</text></svg>Krauss</span></div><div aria-hidden="true" style="display: flex; align-items: center"><img width="447" height="100" src="bilder/marken/maerklin.svg" alt="" style="height: 30px; width: auto; display: block; margin-right: 72px"><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><img width="546" height="426" src="bilder/marken/bing.svg" alt="" style="height: 34px; width: auto; display: block">Bing</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><circle cx="20" cy="20" r="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><circle cx="20" cy="20" r="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="15" letter-spacing="-0.03em" fill="#E8E4DC">GC</text></svg>Carette</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><circle cx="20" cy="20" r="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><circle cx="20" cy="20" r="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.03em" fill="#E8E4DC">EPL</text></svg>Lehmann</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 36 42" width="29" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><path d="M2.2 2.2H33.8V20.5C33.8 30.5 26.5 36.6 18 39.8 9.5 36.6 2.2 30.5 2.2 20.5Z" fill="#121212" stroke="#121212" stroke-width="2.4" stroke-linejoin="round"/><path d="M6.4 6.4H29.6V20.3C29.6 27.8 24.4 32.6 18 35.2 11.6 32.6 6.4 27.8 6.4 20.3Z" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="18" y="19" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.03em" fill="#E8E4DC">EP</text></svg>Plank</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 58 40" width="49" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><ellipse cx="29" cy="20" rx="27.6" ry="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><ellipse cx="29" cy="20" rx="23.4" ry="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="29" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="16" letter-spacing="-0.03em" fill="#E8E4DC">JS</text></svg>Schoenner</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><path d="M22 1.8 42.2 22 22 42.2 1.8 22Z" fill="#121212" stroke="#121212" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 7.6 36.4 22 22 36.4 7.6 22Z" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="10.5" letter-spacing="-0.03em" fill="#E8E4DC">D&amp;C</text></svg>Doll</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 58 40" width="49" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><ellipse cx="29" cy="20" rx="27.6" ry="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><ellipse cx="29" cy="20" rx="23.4" ry="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="29" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.03em" fill="#E8E4DC">KBN</text></svg>Bub</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 36 42" width="29" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><path d="M2.2 2.2H33.8V20.5C33.8 30.5 26.5 36.6 18 39.8 9.5 36.6 2.2 30.5 2.2 20.5Z" fill="#121212" stroke="#121212" stroke-width="2.4" stroke-linejoin="round"/><path d="M6.4 6.4H29.6V20.3C29.6 27.8 24.4 32.6 18 35.2 11.6 32.6 6.4 27.8 6.4 20.3Z" fill="none" stroke="#E8E4DC" stroke-width="1.1"/><text x="18" y="19" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.03em" fill="#E8E4DC">JD</text></svg>Distler</span><span style="display: inline-flex; align-items: center; gap: 10px; margin-right: 72px; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; white-space: nowrap"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display: block; flex: 0 0 auto"><circle cx="20" cy="20" r="18.6" fill="#121212" stroke="#121212" stroke-width="2.4"/><circle cx="20" cy="20" r="14.6" fill="none" stroke="#E8E4DC" stroke-width="1.1" stroke-dasharray="1.6 1.6"/><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="'Inter Tight',system-ui,sans-serif" font-weight="800" font-size="18" letter-spacing="-0.03em" fill="#E8E4DC">K</text></svg>Krauss</span></div>
+  <!-- 3 · Vorschau Auktion 2027: Laufband + Bildraster (daten/katalog.json) -->
+  <section id="vorschau-2027" aria-labelledby="vs-h" style="padding: clamp(96px, 10vw, 140px) 0 0">
+    <div class="s-wrap s-head">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <span class="s-kick"><i aria-hidden="true"></i>Aus dem Katalog</span>
+        <h2 class="s-h2" id="vs-h">Vorschau<br>Auktion 2027.</h2>
       </div>
-    </div>
-  </section>
-
-  <!-- Statistik -->
-  <section id="zahlen" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px) 140px; box-sizing: border-box">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
-      <h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">Hohenstaufen<br>in Zahlen.</h2>
-      <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5A52">( Teils Beispielwerte – vor Livegang prüfen )</p>
-    </div>
-    <div class="hs-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 56px">
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">1.000+</span>
-        <span style="font-size: 16px; font-weight: 600">Lose pro Auktion</span>
-        <span style="font-size: 14px; color: #5E5A52">rund 80 % davon Märklin</span>
-      </div>
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">25+</span>
-        <span style="font-size: 16px; font-weight: 600">Auktionen</span>
-        <span style="font-size: 14px; color: #5E5A52">seit der ersten Versteigerung 2013</span>
-      </div>
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">9.500</span>
-        <span style="font-size: 16px; font-weight: 600">Besucher pro Jahr</span>
-        <span style="font-size: 14px; color: #5E5A52">im Saal, am Telefon und online</span>
-      </div>
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">406.000&nbsp;€</span>
-        <span style="font-size: 16px; font-weight: 600">Weltrekord</span>
-        <span style="font-size: 14px; color: #5E5A52">für ein Spielzeugschiff: Märklins „Brunsvik“</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bereits versteigert: Laufband links → rechts -->
-  <section aria-labelledby="hs-sold" style="padding: 0 0 140px">
-    <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
-      <h2 id="hs-sold" style="margin: 0; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">Bereits<br>versteigert.</h2>
-      <div class="hs-sold-meta" style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5A52"><span data-v="ergebnis_hinweis">Zuschläge inkl. Aufgeld</span> · Beispielwerte</span><a href="#zahlen" style="font-size: 14px; font-weight: 600; text-decoration: none">Alle Ergebnisse →</a></div>
+      <div class="s-meta"><span data-v="katalog_hinweis">Ausrufpreise · Beispielwerte</span><span>Bild anklicken zum Vergrößern</span></div>
     </div>
     <div class="hs-lots-wrap" style="overflow: hidden; padding: 40px 0 32px">
-      <div class="hs-lots"><!-- wird aus daten/ergebnisse.json gefüllt --></div>
+      <div class="hs-lots" data-quelle="katalog"><!-- wird aus daten/katalog.json gefüllt --></div>
+    </div>
+    <div class="s-wrap">
+      <div class="vg" data-katalog-raster aria-label="Alle Vorschaubilder"><!-- wird aus daten/katalog.json gefüllt --></div>
     </div>
   </section>
 
-  <!-- Laufende Auktionen (Vantra „In the studio right now“) -->
-  <section id="auktionen" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px) 140px; box-sizing: border-box">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px">
-      <h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">Jetzt im<br>Auktionssaal.</h2>
-      <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5A52; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #C51415; display: inline-block"></span>Live · Stand heute</p>
+  <!-- 4 · Auktionsbeschreibung + Bieten -->
+  <section id="bieten" aria-labelledby="ai-h" class="s-wrap" style="padding-top: clamp(96px, 10vw, 140px); padding-bottom: clamp(96px, 10vw, 160px)">
+    <div class="ai">
+      <div>
+        <span class="s-kick" id="ai-h"><i aria-hidden="true"></i>Informationen zur Auktion</span>
+        <p class="ai-gruss">Liebe Sammlerinnen und Sammler, liebe Kundinnen und Kunden – <span>wir freuen uns auf Ihre Teilnahme!</span></p>
+      </div>
+      <dl class="ai-facts">
+        <div><dt>Katalog &amp; Besichtigung</dt><dd>Etwa <strong>vier Wochen vor Auktionsbeginn</strong> stehen unsere Angebote im Onlinekatalog bei Lot-Tissimo sowie vor Ort zur persönlichen Besichtigung für Sie im Auktionshaus bereit.</dd></div>
+        <div><dt>Vorbesichtigung</dt><dd>An den Auktionstagen ab <strong>8:00 Uhr</strong> möglich.</dd></div>
+        <div><dt>Schriftliche Vorgebote</dt><dd>Gerne nehmen wir Ihren Bietauftrag für schriftliche Vorgebote per E-Mail oder Brief entgegen.</dd></div>
+        <div><dt>Nachverkauf</dt><dd>Nachverkäufe sind bis zu <strong>zwei Wochen nach der Auktion</strong> möglich.</dd></div>
+      </dl>
     </div>
-    <div style="border-top: 1px solid #CFCAC1">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 26px 0; border-bottom: 1px solid #CFCAC1">
-        <span style="flex: 2 1 260px; font-size: 22px; font-weight: 600; letter-spacing: -0.015em">Große Spielzeugauktion</span>
-        <span style="flex: 1 1 140px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5E5A52">Saalauktion</span>
-        <div style="flex: 1.4 1 220px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A52">1.040 Lose · Vorgebote bis 22. Januar</span>
-          <div style="height: 3px; background: #CFCAC1; border-radius: 2px"><div style="height: 3px; width: 72%; background: #121212; border-radius: 2px"></div></div>
-        </div>
-        <a href="#auktionen" style="flex: 1 1 120px; text-align: right; font-size: 14px; font-weight: 600; text-decoration: none">Zum Katalog →</a>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 26px 0; border-bottom: 1px solid #CFCAC1">
-        <span style="flex: 2 1 260px; font-size: 22px; font-weight: 600; letter-spacing: -0.015em">Dampfmaschinen &amp; Zubehör</span>
-        <span style="flex: 1 1 140px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5E5A52">Online-Nachverkauf</span>
-        <div style="flex: 1.4 1 220px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A52">186 Lose · endet in 4 Tagen</span>
-          <div style="height: 3px; background: #CFCAC1; border-radius: 2px"><div style="height: 3px; width: 38%; background: #121212; border-radius: 2px"></div></div>
-        </div>
-        <a href="#auktionen" style="flex: 1 1 120px; text-align: right; font-size: 14px; font-weight: 600; text-decoration: none">Zum Katalog →</a>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 26px 0; border-bottom: 1px solid #CFCAC1">
-        <span style="flex: 2 1 260px; font-size: 22px; font-weight: 600; letter-spacing: -0.015em">Ergebnisse vom 17. Januar 2026</span>
-        <span style="flex: 1 1 140px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5E5A52">Abgeschlossen</span>
-        <div style="flex: 1.4 1 220px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A52">Ergebnisliste online</span>
-          <div style="height: 3px; background: #CFCAC1; border-radius: 2px"><div style="height: 3px; width: 100%; background: #121212; border-radius: 2px"></div></div>
-        </div>
-        <a href="#auktionen" style="flex: 1 1 120px; text-align: right; font-size: 14px; font-weight: 600; text-decoration: none">Ergebnisse →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Kaufen / Verkaufen -->
-  <section id="bieten" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px) 160px; box-sizing: border-box">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
-      <div style="background: #121212; color: #F4F2EE; border-radius: 24px; padding: clamp(28px, 3vw, 44px); min-height: 360px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
-        <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #ABA79E">Für Käufer</span>
-        <div style="display: flex; flex-direction: column; gap: 16px">
-          <h3 style="margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Mitbieten – im Saal, am Telefon oder live online.</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #CFCBC2; max-width: 460px">Einmal registrieren, Kataloge durchsuchen, Vorgebote abgeben und Lieblingslose merken.</p>
-        </div>
-        <a href="#bieten" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; background: #F4F2EE; color: #121212; text-decoration: none; font-weight: 600">Jetzt registrieren</a>
-      </div>
-      <div id="verkaufen" style="background: #D9D3C7; border-radius: 24px; padding: clamp(28px, 3vw, 44px); min-height: 360px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
-        <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5E5A52">Für Verkäufer</span>
-        <div style="display: flex; flex-direction: column; gap: 16px">
-          <h3 style="margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Kostenlose Schätzung Ihrer Objekte.</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A463F; max-width: 460px">Gesucht: Märklin-Ware bis ca. 1955, Blechspielzeug und Dampfmaschinen. Auch Nachlässe und ganze Sammlungen.</p>
-        </div>
-        <a href="#verkaufen" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; background: #C51415; color: #FFFFFF; text-decoration: none; font-weight: 600">Objekt bewerten lassen</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Journal (Art Newspaper) -->
-  <section id="journal" style="background: #FFFFFF; padding: 140px clamp(16px, 3vw, 40px) 160px; box-sizing: border-box">
-    <div style="max-width: 1240px; margin: 0 auto">
-      <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #C51415">Journal</span>
-        <h2 style="margin: 0; font-weight: 700; font-size: clamp(34px, 6vw, 80px); line-height: 0.94; letter-spacing: -0.04em; text-transform: uppercase">Aus dem<br>Auktionshaus</h2>
-        <span aria-hidden="true" style="width: 64px; height: 1px; background: #121212; margin: 12px 0"></span>
-        <p style="margin: 0; font-size: clamp(30px, 3.2vw, 44px); color: #C51415">Rekorde, Raritäten &amp; Geschichten</p>
-      </div>
-
-      <article style="margin-top: 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
-        <a href="journal.html#brunsvik-2019" style="display: block; border-radius: 20px; overflow: hidden"><img width="2400" height="1600" src="bilder/brunsvik_glossy-1200.jpg" srcset="bilder/brunsvik_glossy-1200.jpg 1200w, bilder/brunsvik_glossy.jpg 2400w" sizes="(min-width: 1240px) 600px, (min-width: 760px) 50vw, 100vw" loading="lazy" decoding="async" alt="Märklin-Kriegsschiff „Brunsvik“ von 1907 auf glänzend petrolfarbenem Studiohintergrund" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block"></a>
-        <div style="display: flex; flex-direction: column; gap: 24px; max-width: 560px">
-          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #C51415">Weltrekord · Winterauktion Februar 2019</span>
-          <h3 style="margin: 0; font-weight: 700; font-size: clamp(36px, 4vw, 56px); line-height: 1.02; letter-spacing: -0.035em">Das größte Schiff, das Märklin je gebaut hat: 406.000&nbsp;€ für die „Brunsvik“</h3>
-          <p style="margin: 0; padding-top: 24px; border-top: 2px solid #C51415; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; color: #2B2925">1,20 Meter lang, gebaut 1907 – und weltweit nur noch drei Exemplare bekannt. Eines davon schenkte Kaiser Wilhelm II. laut Märklin-Aufzeichnungen dem Kaiser von China. In Göppingen stellte die „Brunsvik“ einen Weltrekord für ein Spielzeugschiff auf.</p>
-          <span style="font-size: 14px; line-height: 1.4; color: #4A463F"><span style="font-weight: 600; color: #121212">Pressemitteilung &amp; SWR&nbsp;4-Reportage</span><br>Februar 2019</span>
-          <a href="journal.html#brunsvik-2019" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; background: #121212; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Bericht lesen →</a>
-        </div>
-      </article>
-
-      <div data-journal-karten style="margin-top: 96px; border-top: 1px solid #121212; padding-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px">
-        <article style="display: flex; flex-direction: column; gap: 14px">
-          <a href="journal.html#rekord-2016" style="display: block; border-radius: 12px; overflow: hidden"><img src="bilder/presse/karte-dampfmaschinenfabrik.jpg" alt="Märklin-Dampfmaschinenfabrik von 1906 aus Blech mit Werkstatt und Dampfmaschinenraum" width="780" height="520" loading="lazy" decoding="async" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block"></a>
-          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #C51415">Rekord · Februar 2016</span>
-          <h4 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 1.12; letter-spacing: -0.02em"><a href="journal.html#rekord-2016" style="text-decoration: none">Märklins Dampfmaschinen­fabrik von 1906 erzielt 440.000&nbsp;€</a></h4>
-          <p style="margin: 0; font-size: 18px; line-height: 1.45; color: #4A463F">Das größte Objekt, das Märklin je gebaut hat – Vorbild war die eigene Fabrik in Göppingen. Aufgerufen mit 145.000&nbsp;€, ging es an einen Sammler aus den USA. 95&nbsp;% der rund 1.000 Lose wurden verkauft.</p>
-          <span style="font-size: 13px; color: #5E5A52">Presseberichte · Februar 2016 · Foto: Horst Rudel</span>
-          <a href="journal.html#rekord-2016" style="font-size: 14px; font-weight: 600; text-decoration: none">Weiterlesen →</a>
-        </article>
-        <article style="display: flex; flex-direction: column; gap: 14px">
-          <a href="journal.html#faz-2015-01-19" style="display: block; border-radius: 12px; overflow: hidden"><img src="bilder/presse/karte-augusta-victoria.jpg" alt="Märklin-Schnelldampfer „Augusta Victoria“ mit vier Schornsteinen" width="780" height="520" loading="lazy" decoding="async" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block"></a>
-          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #C51415">Geschichte · Januar 2015</span>
-          <h4 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 1.12; letter-spacing: -0.02em"><a href="journal.html#faz-2015-01-19" style="text-decoration: none">Rififi in Göppingen: Die „Augusta Victoria“ kommt unter den Hammer</a></h4>
-          <p style="margin: 0; font-size: 18px; line-height: 1.45; color: #4A463F">2005 raubten Einbrecher das Märklin-Museum aus. Über Wien und eine Autobahnkontrolle in Italien kam die Beute zurück – darunter der 1,20&nbsp;m lange Schnelldampfer. Zehn Jahre später wurde er bei Hohenstaufen versteigert.</p>
-          <span style="font-size: 13px; color: #5E5A52">Frankfurter Allgemeine Zeitung · 19. Januar 2015</span>
-          <a href="journal.html#faz-2015-01-19" style="font-size: 14px; font-weight: 600; text-decoration: none">Weiterlesen →</a>
-        </article>
-        <article style="display: flex; flex-direction: column; gap: 14px">
-          <a href="journal.html#nwz-2018-01-19" style="display: block; border-radius: 12px; overflow: hidden"><img src="bilder/presse/karte-colonialwaaren.jpg" alt="Märklin-Kaufladen „Colonialwaaren“ aus Blech mit Schubladen, Regalen und Warenpackungen" width="780" height="520" loading="lazy" decoding="async" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block"></a>
-          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #C51415">Rarität · Januar 2018</span>
-          <h4 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 1.12; letter-spacing: -0.02em"><a href="journal.html#nwz-2018-01-19" style="text-decoration: none">Nur zwei Exemplare weltweit: Märklins „Colonialwaaren“-Laden</a></h4>
-          <p style="margin: 0; font-size: 18px; line-height: 1.45; color: #4A463F">Um 1900 fertigte Märklin diesen Kaufladen ganz aus Blech, bemalt in Wurzelholz-Optik und gefüllt mit längst vergessenen Waren. Vor der Winterauktion 2018 war er im Märklin-Museum zu sehen.</p>
-          <span style="font-size: 13px; color: #5E5A52">NWZ Göppingen · 19. Januar 2018</span>
-          <a href="journal.html#nwz-2018-01-19" style="font-size: 14px; font-weight: 600; text-decoration: none">Weiterlesen →</a>
-        </article>
-      </div>
-
-      <div style="margin-top: 64px; display: flex; justify-content: center">
-        <a href="journal.html" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; border: 1px solid #CFCAC1; text-decoration: none; font-weight: 600; font-size: 15px">Alle Beiträge im Journal →</a>
-      </div>
+    <div class="ai-btns">
+      <a class="ai-b red" href="https://www.lot-tissimo.com/" target="_blank" rel="noopener"><small>Live dabei sein</small><strong>Online bieten</strong><span>Während der Auktion live über Lot-Tissimo<b aria-hidden="true">→</b></span></a>
+      <a class="ai-b dark" href="https://www.lot-tissimo.com/" target="_blank" rel="noopener"><small>Vorab bieten</small><strong>Online-Vorgebote</strong><span>Gebote schon vor der Auktion im Onlinekatalog abgeben<b aria-hidden="true">→</b></span></a>
+      <a class="ai-b light" href="mailto:info@auktion-hohenstaufen.de?subject=Schriftliches%20Vorgebot"><small>Per E-Mail oder Brief</small><strong>Schriftliche Vorgebote</strong><span>Bietauftrag an info@auktion-hohenstaufen.de oder Rosenplatz 11, 73033 Göppingen<b aria-hidden="true">→</b></span></a>
     </div>
   </section>
 
@@ -468,17 +423,15 @@ a{color:#121212}a:hover{color:#C51415}
         </form>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #ABA79E">Auktionen</span>
-          <a href="#auktionen" style="color: #F4F2EE; text-decoration: none">Kommende Auktionen</a>
-          <a href="#auktionen" style="color: #F4F2EE; text-decoration: none">Online-Kataloge</a>
-          <a href="#zahlen" style="color: #F4F2EE; text-decoration: none">Ergebnisse</a>
+          <a href="#auktion" style="color: #F4F2EE; text-decoration: none">Nächste Auktion</a>
+          <a href="#vorschau-2027" style="color: #F4F2EE; text-decoration: none">Vorschau 2027</a>
+          <a href="top-verkaeufe.html" style="color: #F4F2EE; text-decoration: none">Top Verkäufe</a>
           <a href="#bieten" style="color: #F4F2EE; text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #ABA79E">Verkaufen</span>
-          <a href="#verkaufen" style="color: #F4F2EE; text-decoration: none">Online-Schätzung</a>
-          <a href="#verkaufen" style="color: #F4F2EE; text-decoration: none">Nachlässe</a>
-          <a href="#verkaufen" style="color: #F4F2EE; text-decoration: none">Sammlungen</a>
-          <a href="#journal" style="color: #F4F2EE; text-decoration: none">Journal</a>
+          <a href="einlieferung.html" style="color: #F4F2EE; text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html#suchen" style="color: #F4F2EE; text-decoration: none">Nachlässe &amp; Sammlungen</a>
           <a href="ueber-uns.html" style="color: #F4F2EE; text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
@@ -507,33 +460,17 @@ b.addEventListener('click',function(){set(!n.classList.contains('is-open'))});
 n.querySelectorAll('.hs-links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});})();
-/* „Bereits versteigert“: läuft links → rechts, mit Maus/Finger verschiebbar, pausiert bei Hover */
-window.hsLaufband=function(){var w=document.querySelector('.hs-lots-wrap'),t=w&&w.querySelector('.hs-lots');if(!t||!t.firstElementChild||w.classList.contains('is-js')||!window.requestAnimationFrame)return;
-var auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,half=0,x=0,hover=false,drag=null,v=0,last=0;
-w.classList.add('is-js');
-function measure(){var h=t.firstElementChild.offsetWidth;if(!h)return;x=half?x*h/half:-h;half=h}
-function wrap(){if(!half)return;while(x>0)x-=half;while(x<=-half)x+=half}
-function draw(){t.style.transform='translate3d('+x+'px,0,0)'}
-function tick(now){var dt=Math.min(now-(last||now),64);last=now;
-  if(!drag&&half){if(Math.abs(v)>.02){x+=v*dt;v*=Math.pow(.94,dt/16)}else{v=0;if(auto&&!hover)x+=dt*half/90000}wrap();draw()}
-  requestAnimationFrame(tick)}
-w.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
-w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hover=false});
-w.addEventListener('pointerdown',function(e){if(e.button>0)return;drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,x0:x,lx:e.clientX,lt:e.timeStamp,on:false};v=0});
-w.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.sx;
-  if(!drag.on){if(Math.abs(dx)<6)return;if(Math.abs(e.clientY-drag.sy)>Math.abs(dx)){drag=null;return}drag.on=true;w.classList.add('is-drag');try{w.setPointerCapture(e.pointerId)}catch(_){}}
-  var dt=e.timeStamp-drag.lt;if(dt>0)v=.8*v+.2*((e.clientX-drag.lx)/dt);drag.lx=e.clientX;drag.lt=e.timeStamp;
-  x=drag.x0+dx;wrap();draw();e.preventDefault()});
-function end(e){if(!drag||e.pointerId!==drag.id)return;if(!drag.on||e.timeStamp-drag.lt>80)v=0;drag=null;w.classList.remove('is-drag')}
-w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
-w.addEventListener('dragstart',function(e){e.preventDefault()});
-window.addEventListener('resize',measure);window.addEventListener('load',measure);
-measure();draw();requestAnimationFrame(tick)};
 /* Menüzeile: sobald sie aus dem Bild gescrollt ist, fährt sie komplett (mit Logo) von oben ein */
 (function(){var w=document.querySelector('.navwrap'),n=w&&w.querySelector('.hs-nav');if(!n)return;var f=false;
 function set(v){if(v===f)return;if(!v)w.style.minHeight=n.offsetHeight+'px';f=v;w.classList.toggle('is-fixed',v)}
 function upd(){if(!f)w.style.minHeight=n.offsetHeight+'px';var r=w.getBoundingClientRect();if(!f&&r.bottom<=0)set(true);else if(f&&r.top>=0)set(false)}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();})();
+/* Menü markiert den Abschnitt, in dem man gerade ist (Start / Auktion / Vorschau 2027) */
+(function(){var links=[].slice.call(document.querySelectorAll('.hs-links a[data-spy]'));if(!links.length)return;
+var map={top:'top',vorschau:'top',auktion:'auktion','vorschau-2027':'vorschau-2027',bieten:'auktion'},secs=['vorschau','auktion','vorschau-2027','bieten'].map(function(i){return document.getElementById(i)}).filter(Boolean),cur='';
+function upd(){var y=innerHeight*.35,id='top';secs.forEach(function(s){if(s.getBoundingClientRect().top<y)id=map[s.id]});
+  if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();
 </script>
 <script src="js/inhalte.js" defer></script>
 </body>

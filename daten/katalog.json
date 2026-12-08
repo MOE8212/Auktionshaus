@@ -1,0 +1,285 @@
+{
+  "hinweis": "Ausrufpreise · Beispielwerte",
+  "bilder": [
+    {
+      "bild": "bilder/katalog/bahnhofshalle-d1-600.jpg",
+      "alt": "Detailansicht: Bahnhofshalle mit Buffet"
+    },
+    {
+      "bild": "bilder/katalog/lok-usa-600.jpg",
+      "titel": "Amerikanische Dampflok",
+      "details": "mit Tender · Blech",
+      "los": "529",
+      "preis": "€ 5.000",
+      "alt": "Amerikanische Dampflok – mit Tender · Blech, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/dampflok-600.jpg",
+      "titel": "Dampflok mit Tender",
+      "details": "Spur 1",
+      "los": "547",
+      "preis": "€ 3.200",
+      "alt": "Dampflok mit Tender – Spur 1, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/leiterwagen-600.jpg",
+      "titel": "Feuerwehr-Leiterwagen",
+      "details": "Blech, handlackiert",
+      "los": "407",
+      "preis": "€ 3.500",
+      "alt": "Feuerwehr-Leiterwagen – Blech, handlackiert, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/brunsvik-d2-600.jpg",
+      "alt": "Detailansicht: Kriegsschiff „Brunsvik“"
+    },
+    {
+      "bild": "bilder/katalog/krokodil-d1-600.jpg",
+      "alt": "Detailansicht: Elektrolok „Krokodil“"
+    },
+    {
+      "bild": "bilder/katalog/taxi-600.jpg",
+      "titel": "Taxi",
+      "details": "Märklin 5213 · 1904",
+      "los": "131",
+      "preis": "€ 15.000",
+      "alt": "Taxi – Märklin 5213 · 1904, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/droschke-d1-600.jpg",
+      "alt": "Detailansicht: Pferdedroschke"
+    },
+    {
+      "bild": "bilder/katalog/emily-600.jpg",
+      "titel": "Raddampfer „Emily“",
+      "details": "Blech · mit Uhrwerk und Figuren",
+      "los": "318",
+      "preis": "€ 4.000",
+      "alt": "Raddampfer „Emily“ – Blech · mit Uhrwerk und Figuren, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/rheingold-d1-600.jpg",
+      "alt": "Detailansicht: „Rheingold“-Raddampfer"
+    },
+    {
+      "bild": "bilder/katalog/dampfmaschinenfabrik-600.jpg",
+      "titel": "Dampfmaschinenfabrik",
+      "details": "Märklin · 1906",
+      "los": "103",
+      "preis": "€ 120.000",
+      "alt": "Dampfmaschinenfabrik – Märklin · 1906, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/eindecker-d1-600.jpg",
+      "alt": "Detailansicht: Eindecker-Flugzeug"
+    },
+    {
+      "bild": "bilder/katalog/leiterwagen-d1-600.jpg",
+      "alt": "Detailansicht: Feuerwehr-Leiterwagen"
+    },
+    {
+      "bild": "bilder/katalog/dampflok-d2-600.jpg",
+      "alt": "Detailansicht: Dampflok mit Tender"
+    },
+    {
+      "bild": "bilder/katalog/karussell-600.jpg",
+      "titel": "Musik-Karussell",
+      "details": "Märklin 1131 · 1903",
+      "los": "104",
+      "preis": "€ 60.000",
+      "alt": "Musik-Karussell – Märklin 1131 · 1903, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/brunsvik-600.jpg",
+      "titel": "Kriegsschiff „Brunsvik“",
+      "details": "Märklin 5130/11D · 1907",
+      "los": "101",
+      "preis": "€ 150.000",
+      "alt": "Kriegsschiff „Brunsvik“ – Märklin 5130/11D · 1907, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/motoryacht-d1-600.jpg",
+      "alt": "Detailansicht: Motoryacht"
+    },
+    {
+      "bild": "bilder/katalog/strassenbahn-600.jpg",
+      "titel": "Straßenbahn-Triebwagen Nr. 20",
+      "details": "Blech, handlackiert",
+      "los": "188",
+      "preis": "€ 3.500",
+      "alt": "Straßenbahn-Triebwagen Nr. 20 – Blech, handlackiert, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/e-werk-600.jpg",
+      "titel": "Dampfmaschine mit E-Werk",
+      "details": "Märklin",
+      "los": "874",
+      "preis": "€ 8.000",
+      "alt": "Dampfmaschine mit E-Werk – Märklin, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/dampfmaschinenfabrik-d1-600.jpg",
+      "alt": "Detailansicht: Dampfmaschinenfabrik"
+    },
+    {
+      "bild": "bilder/katalog/rheingold-600.jpg",
+      "titel": "„Rheingold“-Raddampfer",
+      "details": "Märklin 5065 · 45 cm",
+      "los": "112",
+      "preis": "€ 12.000",
+      "alt": "„Rheingold“-Raddampfer – Märklin 5065 · 45 cm, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/feuerspritze-d1-600.jpg",
+      "alt": "Detailansicht: Dampf-Feuerspritze"
+    },
+    {
+      "bild": "bilder/katalog/droschke-600.jpg",
+      "titel": "Pferdedroschke",
+      "details": "mit Zugpferd",
+      "los": "702",
+      "preis": "€ 2.500",
+      "alt": "Pferdedroschke – mit Zugpferd, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/lok-usa-d1-600.jpg",
+      "alt": "Detailansicht: Amerikanische Dampflok"
+    },
+    {
+      "bild": "bilder/katalog/bahnhofshalle-600.jpg",
+      "titel": "Bahnhofshalle mit Buffet",
+      "details": "Blech, handlackiert",
+      "los": "603",
+      "preis": "€ 5.000",
+      "alt": "Bahnhofshalle mit Buffet – Blech, handlackiert, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/dampfmaschine-600.jpg",
+      "titel": "Dampfmaschine",
+      "details": "mit Kessel und Schornstein",
+      "los": "881",
+      "preis": "€ 900",
+      "alt": "Dampfmaschine – mit Kessel und Schornstein, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/feuerwehrauto-600.jpg",
+      "titel": "Dampf-Feuerwehrauto",
+      "details": "mit Figuren",
+      "los": "412",
+      "preis": "€ 6.000",
+      "alt": "Dampf-Feuerwehrauto – mit Figuren, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/windmuehle-600.jpg",
+      "titel": "Windmühle mit Mahlwerk",
+      "details": "Antriebsmodell",
+      "los": "866",
+      "preis": "€ 1.800",
+      "alt": "Windmühle mit Mahlwerk – Antriebsmodell, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/taxi-d1-600.jpg",
+      "alt": "Detailansicht: Taxi"
+    },
+    {
+      "bild": "bilder/katalog/krokodil-600.jpg",
+      "titel": "Elektrolok „Krokodil“",
+      "details": "Märklin · Spur 1",
+      "los": "245",
+      "preis": "€ 6.500",
+      "alt": "Elektrolok „Krokodil“ – Märklin · Spur 1, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/karussell-d2-600.jpg",
+      "alt": "Detailansicht: Musik-Karussell"
+    },
+    {
+      "bild": "bilder/katalog/lok-usa-d2-600.jpg",
+      "alt": "Detailansicht: Amerikanische Dampflok"
+    },
+    {
+      "bild": "bilder/katalog/rheingold-d2-600.jpg",
+      "alt": "Detailansicht: „Rheingold“-Raddampfer"
+    },
+    {
+      "bild": "bilder/katalog/bahnhofshalle-d2-600.jpg",
+      "alt": "Detailansicht: Bahnhofshalle mit Buffet"
+    },
+    {
+      "bild": "bilder/katalog/feuerspritze-600.jpg",
+      "titel": "Dampf-Feuerspritze",
+      "details": "mit Mannschaftswagen",
+      "los": "415",
+      "preis": "€ 4.500",
+      "alt": "Dampf-Feuerspritze – mit Mannschaftswagen, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/motoryacht-600.jpg",
+      "titel": "Motoryacht",
+      "details": "Blech, Uhrwerk",
+      "los": "334",
+      "preis": "€ 3.000",
+      "alt": "Motoryacht – Blech, Uhrwerk, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/feuerwehrauto-d1-600.jpg",
+      "alt": "Detailansicht: Dampf-Feuerwehrauto"
+    },
+    {
+      "bild": "bilder/katalog/augusta-victoria-d1-600.jpg",
+      "alt": "Detailansicht: Schnelldampfer „Augusta Victoria“"
+    },
+    {
+      "bild": "bilder/katalog/windmuehle-d1-600.jpg",
+      "alt": "Detailansicht: Windmühle mit Mahlwerk"
+    },
+    {
+      "bild": "bilder/katalog/krokodil-d2-600.jpg",
+      "alt": "Detailansicht: Elektrolok „Krokodil“"
+    },
+    {
+      "bild": "bilder/katalog/brunsvik-d1-600.jpg",
+      "alt": "Detailansicht: Kriegsschiff „Brunsvik“"
+    },
+    {
+      "bild": "bilder/katalog/eindecker-600.jpg",
+      "titel": "Eindecker-Flugzeug",
+      "details": "Blech",
+      "los": "751",
+      "preis": "€ 2.800",
+      "alt": "Eindecker-Flugzeug – Blech, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/dampflok-d1-600.jpg",
+      "alt": "Detailansicht: Dampflok mit Tender"
+    },
+    {
+      "bild": "bilder/katalog/hauptbahnhof-600.jpg",
+      "titel": "Stuttgarter Hauptbahnhof",
+      "details": "Blech, Bahnhofsmodell",
+      "los": "611",
+      "preis": "€ 4.000",
+      "alt": "Stuttgarter Hauptbahnhof – Blech, Bahnhofsmodell, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/emily-d1-600.jpg",
+      "alt": "Detailansicht: Raddampfer „Emily“"
+    },
+    {
+      "bild": "bilder/katalog/strassenbahn-d1-600.jpg",
+      "alt": "Detailansicht: Straßenbahn-Triebwagen Nr. 20"
+    },
+    {
+      "bild": "bilder/katalog/augusta-victoria-600.jpg",
+      "titel": "Schnelldampfer „Augusta Victoria“",
+      "details": "Märklin · 1,20 m",
+      "los": "102",
+      "preis": "€ 80.000",
+      "alt": "Schnelldampfer „Augusta Victoria“ – Märklin · 1,20 m, freigestellt auf weißem Hintergrund"
+    },
+    {
+      "bild": "bilder/katalog/karussell-d1-600.jpg",
+      "alt": "Detailansicht: Musik-Karussell"
+    }
+  ]
+}

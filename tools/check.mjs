@@ -1,6 +1,6 @@
 // Prüft alle Seiten vor jedem Commit: Screenshots (Handy 390 px + Desktop 1440 px, ganze Seite)
 // und Warnungen bei übergroßen Bildern oder horizontalem Überlauf.
-// Aufruf:  node tools/check.mjs [ausgabeordner]   (Standard: %TEMP%/hs-check)
+// Aufruf:  node tools/check.mjs [ausgabeordner]   (Standard: %TEMP%/hs-check; läuft mit Edge/Chrome unter Windows, Chromium unter Linux)
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -17,6 +17,12 @@ const edgePaths = [
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
 ];
+// Linux (z. B. Cloud-Sitzung): vorinstalliertes Chromium
+if (process.platform === "linux") {
+  const pw = "/opt/pw-browsers";
+  if (existsSync(pw)) for (const d of readdirSync(pw).filter((x) => /^chromium-\d+$/.test(x))) edgePaths.push(`${pw}/${d}/chrome-linux64/chrome`);
+  edgePaths.push("/usr/bin/chromium", "/usr/bin/google-chrome");
+}
 const browser = edgePaths.find(existsSync);
 if (!browser) { console.error("Kein Edge/Chrome gefunden"); process.exit(2); }
 
@@ -28,7 +34,7 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 
 const port = 9333;
 const profile = join(tmpdir(), "hs-check-profile");
-const proc = spawn(browser, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+const proc = spawn(browser, ["--headless=new", "--disable-gpu", "--hide-scrollbars", ...(process.platform === "linux" ? ["--no-sandbox"] : []), `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let wsUrl;

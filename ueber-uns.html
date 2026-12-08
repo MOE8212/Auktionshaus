@@ -78,17 +78,17 @@ a{color:#121212}a:hover{color:#C51415}
 .bk::before,.bk-r{content:"";display:block;height:100%;background:url(bilder/briefkopf.svg) left top/auto 100% no-repeat}
 .bk::before{flex:0 0 calc(var(--h) * 4.6014)}
 .bk-r{flex:0 0 calc(var(--h) * 2.6159);margin-left:auto;background-position:right top}
-/* Menüzeile: grau wie der Briefkopf, Mitbieten links. Sobald sie aus dem Bild ist, fährt sie mit Logo von oben ein */
+/* Menüzeile: grau wie der Briefkopf, aktive Seite rot hinterlegt. Sobald sie aus dem Bild ist, fährt sie mit Logo von oben ein */
 .navwrap{position:relative;z-index:20;background:#ECECEC;box-shadow:0 1px 0 rgba(18,18,18,.06)}
 .hs-nav{--lh:30px;position:relative;display:flex;align-items:center;gap:28px;width:100%;box-sizing:border-box;padding:10px 0 10px clamp(16px,3vw,40px);color:#121212;font-size:14px}
 .hs-brand{display:none;align-items:center;min-height:44px;margin-left:auto;text-decoration:none}
 .hs-logo{display:flex;align-items:flex-end}
 .hs-logo img{height:var(--lh);width:auto;display:block}
 .hs-sq{display:block;width:calc(var(--lh) * .39);height:calc(var(--lh) * .4307);margin-left:calc(var(--lh) * .40);background:#C51415}
-.hs-links{display:flex;gap:22px}
-.hs-links a{color:#3A3833;text-decoration:none}
-.hs-links a:hover,.hs-links a[aria-current="page"]{color:#C51415}
-.hs-links a[aria-current="page"]{font-weight:600}
+.hs-links{display:flex;gap:2px}
+.hs-links a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#3A3833;text-decoration:none;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.hs-links a:hover{color:#C51415}
+.hs-links a[aria-current="page"]{background:#C51415;color:#FFFFFF;font-weight:600}
 .hs-cta{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#C51415;color:#FFFFFF;padding:0 20px;text-decoration:none;font-weight:600;white-space:nowrap}
 .hs-cta:hover{color:#FFFFFF;background:#A51011}
 .hs-menu-btn{display:none;width:44px;height:44px;border:0;background:#DAD8D3;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;flex:0 0 auto}
@@ -98,13 +98,15 @@ a{color:#121212}a:hover{color:#C51415}
 .navwrap.is-fixed .hs-nav{position:fixed;top:0;left:0;right:0;background:#ECECEC;box-shadow:0 1px 0 rgba(18,18,18,.1),0 8px 20px -6px rgba(18,18,18,.28);animation:hs-nav-in .5s cubic-bezier(.2,.8,.2,1)}
 .navwrap.is-fixed .hs-brand{display:inline-flex}
 @keyframes hs-nav-in{from{transform:translateY(-100%)}to{transform:none}}
-@media (max-width: 860px){
+@media (max-width: 940px){
   .hs-nav{--lh:24px;gap:8px;padding:8px 0 8px 16px}
   .hs-menu-btn{display:inline-flex}
   .hs-links{display:none;position:absolute;top:100%;left:0;width:min(320px,calc(100vw - 32px));flex-direction:column;gap:0;background:#121212;padding:10px;box-sizing:border-box;box-shadow:0 16px 40px rgba(18,18,18,.28)}
   .hs-nav.is-open .hs-links{display:flex}
   .hs-links a{display:flex;align-items:center;min-height:52px;padding:0 16px;font-size:18px;color:#F4F2EE}
-  .hs-links a+a{border-top:1px solid #2C2B28}
+  .hs-links a:hover{color:#FFFFFF;background:#2C2B28}
+  .hs-links a[aria-current="page"]{background:#C51415}
+  .hs-links a+a{box-shadow:0 -1px 0 #2C2B28}
 }
 @media (max-width: 389px){.hs-nav{--lh:20px}.hs-cta{padding:0 12px;font-size:13px}}
 @media (prefers-reduced-motion: reduce){.navwrap.is-fixed .hs-nav{animation:none}}
@@ -182,13 +184,13 @@ a{color:#121212}a:hover{color:#C51415}
   <div class="bk"><a class="bk-r" href="index.html" aria-label="Auktionshaus Hohenstaufen – zur Startseite"></a></div>
   <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
-      <a href="index.html#bieten" class="hs-cta">Mitbieten</a>
       <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
-        <a href="index.html#auktionen">Auktionen</a>
-        <a href="index.html#verkaufen">Einliefern</a>
-        <a href="index.html#zahlen">Ergebnisse</a>
-        <a href="journal.html">Journal</a>
+        <a href="index.html">Start</a>
+        <a href="index.html#auktion">Auktion</a>
+        <a href="index.html#vorschau-2027">Vorschau 2027</a>
+        <a href="top-verkaeufe.html">Top Verkäufe</a>
+        <a href="einlieferung.html">Einlieferung</a>
         <a href="ueber-uns.html" aria-current="page">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
@@ -245,7 +247,7 @@ a{color:#121212}a:hover{color:#C51415}
         <li><span class="ab-year">2015</span><div><strong>Die „Augusta Victoria“</strong><span class="t">Der 2005 aus dem Märklin-Museum geraubte und wiederbeschaffte Schnelldampfer kommt bei Hohenstaufen unter den Hammer.</span></div><a href="journal.html#faz-2015-01-19">Zum Bericht →</a></li>
         <li><span class="ab-year">Feb 2016</span><div><strong>440.000&nbsp;€ für die Dampfmaschinenfabrik</strong><span class="t">Das größte Objekt, das Märklin je gebaut hat, geht an einen Sammler aus den USA – Rekord für ein Märklin-Produkt.</span></div><a href="journal.html#rekord-2016">Zum Bericht →</a></li>
         <li><span class="ab-year">Feb 2019</span><div><strong>Weltrekord: 406.000&nbsp;€ für die „Brunsvik“</strong><span class="t">Das 1,20 Meter lange Kriegsschiff von 1907 stellt einen Weltrekord für ein Spielzeugschiff auf.</span></div><a href="journal.html#brunsvik-2019">Zum Bericht →</a></li>
-        <li><span class="ab-year">Jan 2026</span><div><strong>150.000&nbsp;€ für das Musik-Karussell</strong><span class="t">Märklin 1131 von 1903 – das einzige bekannte Exemplar – ist der Spitzenzuschlag der Winterauktion.</span></div><a href="index.html#zahlen">Ergebnisse →</a></li>
+        <li><span class="ab-year">Jan 2026</span><div><strong>150.000&nbsp;€ für das Musik-Karussell</strong><span class="t">Märklin 1131 von 1903 – das einzige bekannte Exemplar – ist der Spitzenzuschlag der Winterauktion.</span></div><a href="top-verkaeufe.html">Top Verkäufe →</a></li>
       </ol>
     </section>
 
@@ -255,8 +257,8 @@ a{color:#121212}a:hover{color:#C51415}
         <p>Rufen Sie uns an unter +49 7161 8083940 oder schreiben Sie an info@auktion-hohenstaufen.de – oder besuchen Sie uns am Rosenplatz 11 in Göppingen.</p>
       </div>
       <div class="ab-btns">
-        <a class="ab-btn red" href="index.html#verkaufen">Objekt bewerten lassen</a>
-        <a class="ab-btn ghost" href="index.html#auktionen">Nächste Auktion</a>
+        <a class="ab-btn red" href="einlieferung.html">Objekt bewerten lassen</a>
+        <a class="ab-btn ghost" href="index.html#auktion">Nächste Auktion</a>
       </div>
     </section>
   </main>
@@ -275,17 +277,15 @@ a{color:#121212}a:hover{color:#C51415}
         </form>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #ABA79E">Auktionen</span>
-          <a href="index.html#auktionen" style="color: #F4F2EE; text-decoration: none">Kommende Auktionen</a>
-          <a href="index.html#auktionen" style="color: #F4F2EE; text-decoration: none">Online-Kataloge</a>
-          <a href="index.html#zahlen" style="color: #F4F2EE; text-decoration: none">Ergebnisse</a>
+          <a href="index.html#auktion" style="color: #F4F2EE; text-decoration: none">Nächste Auktion</a>
+          <a href="index.html#vorschau-2027" style="color: #F4F2EE; text-decoration: none">Vorschau 2027</a>
+          <a href="top-verkaeufe.html" style="color: #F4F2EE; text-decoration: none">Top Verkäufe</a>
           <a href="index.html#bieten" style="color: #F4F2EE; text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #ABA79E">Verkaufen</span>
-          <a href="index.html#verkaufen" style="color: #F4F2EE; text-decoration: none">Online-Schätzung</a>
-          <a href="index.html#verkaufen" style="color: #F4F2EE; text-decoration: none">Nachlässe</a>
-          <a href="index.html#verkaufen" style="color: #F4F2EE; text-decoration: none">Sammlungen</a>
-          <a href="journal.html" style="color: #F4F2EE; text-decoration: none">Journal</a>
+          <a href="einlieferung.html" style="color: #F4F2EE; text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html#suchen" style="color: #F4F2EE; text-decoration: none">Nachlässe &amp; Sammlungen</a>
           <a href="ueber-uns.html" style="color: #F4F2EE; text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">

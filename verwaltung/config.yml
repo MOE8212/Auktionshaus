@@ -41,12 +41,15 @@ collections:
       preview: false
     files:
       - name: vorschau
-        label: Vorschau nächste Auktion (großes Bild oben)
+        label: Nächste Auktion + Highlights (großes Bild oben)
         file: daten/vorschau.json
         fields:
+          - { name: hero_kopf, label: Überschrift im großen Bild, widget: string, required: false, default: "Highlights 2027" }
           - { name: auktion_titel, label: Name der Auktion, widget: string, hint: "z. B. Große Spielzeugauktion" }
-          - { name: auktion_datum, label: Datum (wie angezeigt), widget: string, hint: "z. B. Sa, 23. Januar 2027" }
-          - { name: auktion_info, label: Zusatzzeile, widget: string, required: false, hint: "z. B. Vorbesichtigung ab 18. Januar · Rosenplatz 11, Göppingen" }
+          - { name: auktion_tage, label: Wochentage, widget: string, required: false, hint: "z. B. Freitag & Samstag" }
+          - { name: auktion_datum, label: Datum (wie angezeigt), widget: string, hint: "z. B. 12.–13. März 2027" }
+          - { name: auktion_info, label: Ort / Zusatzzeile, widget: string, required: false, hint: "z. B. Rosenplatz 11, Göppingen" }
+          - { name: katalog_text, label: Hinweis zum Katalog, widget: string, required: false, hint: "z. B. Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn." }
           - name: objekte
             label: Objekte in der Bildfolge
             label_singular: Objekt
@@ -63,8 +66,28 @@ collections:
               - { name: preis, label: Preisangabe, widget: string, required: false, hint: "z. B. Ausruf € 6.500 oder Schätzpreis € 6.000–8.000" }
               - { name: alt, label: Bildbeschreibung (für Blinde und Google), widget: string, required: false }
 
+      - name: katalog
+        label: Vorschau-Bilder (Laufband + Bildraster)
+        file: daten/katalog.json
+        fields:
+          - { name: hinweis, label: Hinweis über dem Laufband, widget: string, required: false, default: "Ausrufpreise" }
+          - name: bilder
+            label: Bilder
+            label_singular: Bild
+            widget: list
+            add_to_top: false
+            summary: "{{fields.titel}} {{fields.alt}}"
+            hint: "Alle Bilder erscheinen im Raster (ohne Text). Bilder mit Bezeichnung laufen zusätzlich im Laufband. Bilder im Querformat 4:3, Objekt freigestellt auf Weiß."
+            fields:
+              - { name: bild, label: Bild, widget: image }
+              - { name: titel, label: Bezeichnung (leer = nur im Raster), widget: string, required: false }
+              - { name: details, label: Details, widget: string, required: false }
+              - { name: los, label: Los-Nr., widget: string, required: false }
+              - { name: preis, label: Ausruf, widget: string, required: false, hint: "z. B. € 6.500" }
+              - { name: alt, label: Bildbeschreibung, widget: string, required: false }
+
       - name: ergebnisse
-        label: Bereits versteigert (Laufband)
+        label: Bereits versteigert (Laufband auf „Top Verkäufe“)
         file: daten/ergebnisse.json
         fields:
           - { name: hinweis, label: Hinweis über dem Laufband, widget: string, required: false, default: "Zuschläge inkl. Aufgeld" }
@@ -98,7 +121,7 @@ collections:
             widget: list
             add_to_top: true
             summary: "{{fields.datum}} – {{fields.titel}}"
-            hint: "Neue Beiträge erscheinen oben im Journal und als Karte auf der Startseite. Die älteren Presseberichte (2013–2019) bleiben unverändert."
+            hint: "Neue Beiträge erscheinen oben im Journal. Die älteren Presseberichte (2013–2019) bleiben unverändert."
             fields:
               - { name: titel, label: Überschrift, widget: string }
               - { name: datum, label: Datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }

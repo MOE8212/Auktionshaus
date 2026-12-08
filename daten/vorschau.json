@@ -1,7 +1,10 @@
 {
+  "hero_kopf": "Highlights 2027",
   "auktion_titel": "Große Spielzeugauktion",
-  "auktion_datum": "Sa, 23. Januar 2027",
-  "auktion_info": "Vorbesichtigung ab 18. Januar · Rosenplatz 11, Göppingen",
+  "auktion_tage": "Freitag & Samstag",
+  "auktion_datum": "12.–13. März 2027",
+  "auktion_info": "Rosenplatz 11, Göppingen",
+  "katalog_text": "Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn.",
   "objekte": [
     {
       "bild": "bilder/vorschau/krokodil-2000.jpg",
