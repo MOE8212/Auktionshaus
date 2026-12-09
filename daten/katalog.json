@@ -2,8 +2,12 @@
   "hinweis": "Ausrufpreise · Beispielwerte",
   "bilder": [
     {
-      "bild": "bilder/katalog/bahnhofshalle-d1-600.jpg",
-      "alt": "Detailansicht: Bahnhofshalle mit Buffet"
+      "bild": "/bilder/uploads/5-6.webp",
+      "titel": "Märklin H0 Museumswagen 1985",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
     },
     {
       "bild": "bilder/katalog/lok-usa-600.jpg",
@@ -31,10 +35,18 @@
     },
     {
       "bild": "bilder/katalog/brunsvik-d2-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Kriegsschiff „Brunsvik“"
     },
     {
       "bild": "bilder/katalog/krokodil-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Elektrolok „Krokodil“"
     },
     {
@@ -47,6 +59,10 @@
     },
     {
       "bild": "bilder/katalog/droschke-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Pferdedroschke"
     },
     {
@@ -59,6 +75,10 @@
     },
     {
       "bild": "bilder/katalog/rheingold-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: „Rheingold“-Raddampfer"
     },
     {
@@ -71,14 +91,26 @@
     },
     {
       "bild": "bilder/katalog/eindecker-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Eindecker-Flugzeug"
     },
     {
       "bild": "bilder/katalog/leiterwagen-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Feuerwehr-Leiterwagen"
     },
     {
       "bild": "bilder/katalog/dampflok-d2-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Dampflok mit Tender"
     },
     {
@@ -99,6 +131,10 @@
     },
     {
       "bild": "bilder/katalog/motoryacht-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Motoryacht"
     },
     {
@@ -119,6 +155,10 @@
     },
     {
       "bild": "bilder/katalog/dampfmaschinenfabrik-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Dampfmaschinenfabrik"
     },
     {
@@ -131,6 +171,10 @@
     },
     {
       "bild": "bilder/katalog/feuerspritze-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Dampf-Feuerspritze"
     },
     {
@@ -143,6 +187,10 @@
     },
     {
       "bild": "bilder/katalog/lok-usa-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Amerikanische Dampflok"
     },
     {
@@ -179,6 +227,10 @@
     },
     {
       "bild": "bilder/katalog/taxi-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Taxi"
     },
     {
@@ -191,18 +243,34 @@
     },
     {
       "bild": "bilder/katalog/karussell-d2-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Musik-Karussell"
     },
     {
       "bild": "bilder/katalog/lok-usa-d2-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Amerikanische Dampflok"
     },
     {
       "bild": "bilder/katalog/rheingold-d2-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: „Rheingold“-Raddampfer"
     },
     {
       "bild": "bilder/katalog/bahnhofshalle-d2-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Bahnhofshalle mit Buffet"
     },
     {
@@ -223,22 +291,42 @@
     },
     {
       "bild": "bilder/katalog/feuerwehrauto-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Dampf-Feuerwehrauto"
     },
     {
       "bild": "bilder/katalog/augusta-victoria-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Schnelldampfer „Augusta Victoria“"
     },
     {
       "bild": "bilder/katalog/windmuehle-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Windmühle mit Mahlwerk"
     },
     {
       "bild": "bilder/katalog/krokodil-d2-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Elektrolok „Krokodil“"
     },
     {
       "bild": "bilder/katalog/brunsvik-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Kriegsschiff „Brunsvik“"
     },
     {
@@ -251,6 +339,10 @@
     },
     {
       "bild": "bilder/katalog/dampflok-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Dampflok mit Tender"
     },
     {
@@ -263,10 +355,18 @@
     },
     {
       "bild": "bilder/katalog/emily-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Raddampfer „Emily“"
     },
     {
       "bild": "bilder/katalog/strassenbahn-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Straßenbahn-Triebwagen Nr. 20"
     },
     {
@@ -279,6 +379,10 @@
     },
     {
       "bild": "bilder/katalog/karussell-d1-600.jpg",
+      "titel": "",
+      "details": "",
+      "los": "",
+      "preis": "",
       "alt": "Detailansicht: Musik-Karussell"
     }
   ]
