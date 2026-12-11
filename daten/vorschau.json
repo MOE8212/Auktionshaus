@@ -7,6 +7,14 @@
   "katalog_text": "Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn.",
   "objekte": [
     {
+      "bild": "/bilder/uploads/1-310-highlight.webp",
+      "titel": "Märklin Spur 1 Kaiserwagen",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
       "bild": "/bilder/uploads/1-13-highlight.webp",
       "titel": "Märklin amerikanischer Panzerzug",
       "details": "",
@@ -23,28 +31,36 @@
       "alt": "Märklin-Raddampfer „Rheingold“ in Weiß und Rot auf glänzend blauem Studiohintergrund mit Spiegelung"
     },
     {
-      "bild": "/bilder/uploads/1-310-highlight.webp",
-      "titel": "Märklin Spur 1 Kaiserwagen",
+      "bild": "/bilder/uploads/1-323-highlight.webp",
+      "titel": "Märklin Limousine",
       "details": "",
       "los": "",
       "preis": "",
       "alt": ""
     },
     {
-      "bild": "bilder/vorschau/leiterwagen-2000.jpg",
-      "titel": "Feuerwehr-Leiterwagen",
-      "details": "Blech, handlackiert",
-      "los": "407",
-      "preis": "Ausruf € 3.500",
-      "alt": "Roter Feuerwehr-Leiterwagen aus Blech mit Leiter und Schlauchtrommel auf türkisem Studiohintergrund"
+      "bild": "/bilder/uploads/2-1-highlight.webp",
+      "titel": "Märklin Spur 1 Krokodil",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
     },
     {
-      "bild": "bilder/vorschau/lok-2000.jpg",
-      "titel": "Amerikanische Dampflok",
-      "details": "mit Tender · Blech",
-      "los": "529",
-      "preis": "Ausruf € 5.000",
-      "alt": "Rot-schwarze amerikanische Dampflok mit Tender und Glocke auf goldgelbem Studiohintergrund"
+      "bild": "/bilder/uploads/2-3-highlight.webp",
+      "titel": "Märklin Raddampfer",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/2-12-highlight.webp",
+      "titel": "Märklin Spur 3 Dampflok",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
     }
   ]
 }
